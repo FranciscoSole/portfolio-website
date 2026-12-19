@@ -19,12 +19,14 @@ export function Contact({ name, contact, copy }: ContactProps) {
           {copy.heading}
           <span>.</span>
         </h2>
-        {contact.email && <Email email={contact.email} copy={copy} />}
+        <div className="contact-channels">
+          {contact.email && <Email email={contact.email} copy={copy} />}
+          <SocialLinks links={contact.channels} />
+        </div>
         <div className="end">
           <small>
             © {new Date().getFullYear()} {name}
           </small>
-          <SocialLinks links={contact.links} />
           <a href="#home">
             {copy.back} <ArrowUp size={16} aria-hidden />
           </a>

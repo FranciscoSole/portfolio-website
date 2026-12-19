@@ -80,7 +80,7 @@
 }
 .socials a {
   gap: 8px;
-  min-height: 40px;
+  min-height: 44px;
   font: 720 14px var(--sans);
 }
 .socials a svg:last-child {

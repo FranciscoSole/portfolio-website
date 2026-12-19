@@ -14,6 +14,7 @@
   margin: 12px 0;
   letter-spacing: -0.065em;
 }
+.contact-channels,
 .contact-row,
 .contact-row button,
 .end,
@@ -21,15 +22,33 @@
   display: flex;
   align-items: center;
 }
+.contact-channels {
+  flex-wrap: wrap;
+  gap: 24px 44px;
+}
 .contact-row {
   position: relative;
   overflow-wrap: anywhere;
   gap: 12px;
   flex-wrap: wrap;
 }
-.contact-row a {
+.contact-channels a {
   font: 500 clamp(17px, 2.2vw, 26px) var(--sans);
   letter-spacing: -0.03em;
+}
+.contact-channels .socials a {
+  gap: 10px;
+  font-weight: 600;
+}
+.contact-channels .socials svg {
+  width: 1.1em;
+  height: 1.1em;
+  color: #a9c3ff;
+}
+.contact-channels .socials svg:last-child {
+  width: 0.88em;
+  color: inherit;
+  margin-left: 0;
 }
 .contact-row button {
   border: 1px solid #556179;
@@ -53,13 +72,20 @@
   gap: 16px;
   flex-wrap: wrap;
 }
-.end small,
-.end .socials a svg:last-child {
+.end small {
   color: #becce1;
 }
 .end > a {
+  min-height: 44px;
   gap: 8px;
   font: 650 14px var(--sans);
+}
+
+@media (max-width: 670px) {
+  .contact-channels {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
 
 @media (max-width: 490px) {
@@ -67,11 +93,8 @@
     padding-block: 52px 27px;
   }
   .end {
-    margin-top: 45px;
-  }
-  .end small {
-    order: 1;
-    width: 100%;
+    margin-top: 36px;
+    padding-top: 16px;
   }
 }
 

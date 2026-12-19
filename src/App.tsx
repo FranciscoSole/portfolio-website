@@ -4,7 +4,7 @@ import { Chapters, pageSections } from './components/page/Chapters';
 import { PageStatus } from './components/page/PageStatus';
 import { Contact } from './components/profile/Contact';
 import { Intro } from './components/profile/Intro';
-import { contactFor } from './components/profile/links';
+import { profileLinks } from './components/profile/links';
 import { useDocumentMetadata } from './hooks/useDocumentMetadata';
 import { usePortfolio } from './hooks/usePortfolio';
 import { translations } from './i18n/messages';
@@ -14,7 +14,7 @@ export function App() {
   useDocumentMetadata(language, data?.profile);
 
   const copy = translations[language];
-  const contact = data ? contactFor(data.profile) : null;
+  const { socials, contact } = profileLinks(data?.profile);
   const { links, chapters } = pageSections(data, language);
   const loading = !data && !error;
 
@@ -33,7 +33,7 @@ export function App() {
         hasContact={Boolean(contact)}
       />
       <main id="content" tabIndex={-1} aria-busy={loading}>
-        {data && <Intro profile={data.profile} copy={copy} layers={data.layers} links={contact?.links} />}
+        {data && <Intro profile={data.profile} copy={copy} layers={data.layers} links={socials} />}
         <Chapters chapters={chapters} />
         <PageStatus loading={loading} error={error} retry={retry} copy={copy} />
       </main>
