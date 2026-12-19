@@ -1,6 +1,6 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { expect, it } from 'vitest';
-import type { Job } from '../src/api/contract';
+import type { Job } from '../src/models/experience';
 import { JobTimeline } from '../src/components/experience/JobTimeline';
 import { JobDetails } from '../src/components/experience/JobDetails';
 

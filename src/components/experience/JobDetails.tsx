@@ -1,4 +1,4 @@
-import type { Job } from '../../api/contract';
+import type { Job } from '../../models/experience';
 import type { LanguageCode } from '../../i18n/languages';
 import { translations } from '../../i18n/messages';
 import { TechnologyTags } from '../technologies/TechnologyTags';

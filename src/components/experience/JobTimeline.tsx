@@ -1,6 +1,6 @@
 import { useId, useState } from 'react';
 import { Building2, MapPin, Minus, Plus } from 'lucide-react';
-import type { Job } from '../../api/contract';
+import type { Job } from '../../models/experience';
 import { period } from '../../i18n/dates';
 import type { LanguageCode } from '../../i18n/languages';
 import { translations } from '../../i18n/messages';

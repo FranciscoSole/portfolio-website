@@ -1,6 +1,6 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { expect, it } from 'vitest';
-import type { Portfolio } from '../src/api/contract';
+import type { Portfolio } from '../src/models/portfolio';
 import { Chapters, pageSections } from '../src/components/page/Chapters';
 
 const empty: Portfolio = {

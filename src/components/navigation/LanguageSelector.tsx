@@ -1,5 +1,5 @@
 import { ChevronDown, Globe2 } from 'lucide-react';
-import type { LanguageOption } from '../../api/contract';
+import type { LanguageOption } from '../../models/languages';
 import { isLanguageCode, languageSettings, type LanguageCode } from '../../i18n/languages';
 import { translations } from '../../i18n/messages';
 

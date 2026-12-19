@@ -1,6 +1,7 @@
 import { describe, expect, it, vi, afterEach } from 'vitest';
-import { languages, portfolio } from '../src/api/contract';
-import { getPortfolio } from '../src/api/client';
+import { languageOptions } from '../src/models/languages';
+import { portfolio } from '../src/models/portfolio';
+import { getLanguages, getPortfolio } from '../src/api/client';
 
 const profile = { name: 'Example', role: 'Engineer', intro: 'Example' };
 const empty = { profile, jobs: [], studies: [], certifications: [], technologies: [], layers: [] };
@@ -17,14 +18,13 @@ const job = {
 describe('portfolio response', () => {
   it('accepts supported active languages and rejects an unusable list', () => {
     expect(
-      languages.parse({
-        items: [
-          { code: 'ESP', language: 'Español' },
-          { code: 'DEU', language: 'Deutsch' },
-        ],
-      }),
-    ).toHaveLength(1);
-    expect(languages.safeParse({ items: [] }).success).toBe(false);
+      languageOptions.parse([
+        { code: 'ESP', language: 'Español' },
+        { code: 'DEU', language: 'Deutsch' },
+      ]),
+    ).toEqual([{ code: 'ESP', language: 'Español' }]);
+    expect(languageOptions.safeParse([]).success).toBe(false);
+    expect(languageOptions.safeParse([{ code: 'DEU', language: 'Deutsch' }]).success).toBe(false);
   });
 
   it('keeps each highlighted item and its order without depending on text or ids', () => {
@@ -77,6 +77,16 @@ describe('portfolio response', () => {
 
 describe('HTTP client', () => {
   afterEach(() => vi.unstubAllGlobals());
+  it('unwraps the list of languages and rejects a missing envelope', async () => {
+    vi.stubGlobal('window', { location: { origin: 'https://example.test' } });
+    const items = [{ code: 'ENG', language: 'English' }];
+    const signal = new AbortController().signal;
+    vi.stubGlobal('fetch', async () => Response.json({ items }));
+    await expect(getLanguages(signal)).resolves.toEqual(items);
+    vi.stubGlobal('fetch', async () => Response.json(items));
+    await expect(getLanguages(signal)).rejects.toThrow();
+  });
+
   it('passes the selected language and aborts a stale request', async () => {
     vi.stubGlobal('window', { location: { origin: 'https://example.test' } });
     const request = vi.fn(async (_url: URL, _options: RequestInit) => Response.json(empty));

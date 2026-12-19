@@ -1,5 +1,5 @@
 import { ArrowUpRight, ChevronDown } from 'lucide-react';
-import type { Certification } from '../../api/contract';
+import type { Certification } from '../../models/education';
 import { formatMonth } from '../../i18n/dates';
 import type { LanguageCode } from '../../i18n/languages';
 import { translations } from '../../i18n/messages';

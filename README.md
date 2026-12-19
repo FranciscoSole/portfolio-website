@@ -16,7 +16,8 @@ Interfaz bilingüe para presentar experiencia en ingeniería backend. Permite ex
 | [src](src/README.md) | Página, idioma, navegación y estado de las consultas. |
 | [src/hooks](src/hooks/README.md) | Estado de las consultas, interacción y metadatos del documento. |
 | [src/i18n](src/i18n/README.md) | Textos, selección de idioma y fechas. |
-| [src/api](src/api/README.md) | Cliente HTTP, validación y tipos compartidos. |
+| [src/api](src/api/README.md) | Cliente HTTP y consultas de TanStack Query. |
+| [src/models](src/models/README.md) | Validación de respuestas y tipos compartidos. |
 | [src/components](src/components/README.md) | Componentes y estilos por sección. |
 | [src/styles](src/styles/README.md) | Estilos comunes e índice de las hojas por módulo. |
 | [public](public/README.md) | Recursos que Vite publica con su nombre original. |

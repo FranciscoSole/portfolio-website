@@ -1,5 +1,5 @@
 import { Download, MapPin } from 'lucide-react';
-import type { Layer, Profile } from '../../api/contract';
+import type { Layer, Profile } from '../../models/profile';
 import type { Copy } from '../../i18n/messages';
 import { ServerDiagram } from '../diagram/ServerDiagram';
 import { Clock } from './Clock';

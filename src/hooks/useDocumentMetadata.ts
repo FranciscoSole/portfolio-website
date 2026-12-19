@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import type { Profile } from '../api/contract';
+import type { Profile } from '../models/profile';
 import { languageSettings, type LanguageCode } from '../i18n/languages';
 
 export function useDocumentMetadata(language: LanguageCode, profile?: Profile) {

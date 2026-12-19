@@ -2,7 +2,7 @@
 
 `main.tsx` monta React e inicializa TanStack Query. Cada respuesta se considera reciente durante un minuto. Una solicitud fallida se reintenta una vez.
 
-Los [hooks](hooks/README.md) coordinan el perfil y los metadatos del documento. La [capa de datos](api/README.md) valida las respuestas y mantiene la caché separada por idioma.
+Los [hooks](hooks/README.md) coordinan el perfil y los metadatos del documento. La [capa de datos](api/README.md) valida las respuestas con los [modelos](models/README.md) y mantiene la caché separada por idioma.
 
 `App.tsx` conecta los datos con la navegación, el perfil, las [secciones de la página](components/page/README.md) y el contacto.
 

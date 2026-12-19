@@ -1,5 +1,5 @@
 import { useCallback, useId, useRef, useState, type PointerEvent } from 'react';
-import type { Layer } from '../../api/contract';
+import type { Layer } from '../../models/profile';
 import { useDismiss } from '../../hooks/useDismiss';
 import { CircuitBoard, DrawingTools, LayerGuides } from './ServerArtwork';
 import { ServerLayer } from './ServerLayer';

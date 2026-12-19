@@ -1,4 +1,4 @@
-import type { Technology } from '../../api/contract';
+import type { Technology } from '../../models/technologies';
 
 export function TechnologyTags({ items }: { items: readonly Technology[] }) {
   if (!items.length) return null;

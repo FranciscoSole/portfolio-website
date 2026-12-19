@@ -1,4 +1,4 @@
-import type { Job } from '../../api/contract';
+import type { Job } from '../../models/experience';
 import { groupBy } from '../../groupBy';
 
 export function jobSummary({ highlights, technologies }: Job) {

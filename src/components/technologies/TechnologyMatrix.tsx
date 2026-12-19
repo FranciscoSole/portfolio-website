@@ -1,4 +1,4 @@
-import type { Technology } from '../../api/contract';
+import type { Technology } from '../../models/technologies';
 import { groupBy } from '../../groupBy';
 import { TechnologyTags } from './TechnologyTags';
 

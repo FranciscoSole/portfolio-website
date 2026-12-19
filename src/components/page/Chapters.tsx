@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import type { Portfolio } from '../../api/contract';
+import type { Portfolio } from '../../models/portfolio';
 import type { LanguageCode } from '../../i18n/languages';
 import { translations } from '../../i18n/messages';
 import { CertificatesGrid } from '../education/CertificatesGrid';

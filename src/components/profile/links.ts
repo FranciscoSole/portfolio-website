@@ -1,4 +1,4 @@
-import type { Profile } from '../../api/contract';
+import type { Profile } from '../../models/profile';
 
 export type SocialLink = { network: 'GitHub' | 'LinkedIn'; url: string };
 

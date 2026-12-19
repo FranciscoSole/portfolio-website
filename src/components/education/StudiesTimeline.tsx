@@ -1,4 +1,4 @@
-import type { Study } from '../../api/contract';
+import type { Study } from '../../models/education';
 import { period } from '../../i18n/dates';
 import type { LanguageCode } from '../../i18n/languages';
 import { translations } from '../../i18n/messages';
