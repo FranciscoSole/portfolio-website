@@ -77,9 +77,9 @@ export function App() {
             </button>
           </div>
         ) : (
-          !links.length && (
+          !data && (
             <p className="page-state" role="status">
-              {data ? copy.empty : copy.loading}
+              {copy.loading}
             </p>
           )
         )}

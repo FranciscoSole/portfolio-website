@@ -18,7 +18,7 @@ export function StudiesTimeline({ studies, language }: { studies: readonly Study
       {studies.map((study) => {
         const progress = progressLabel(study, language);
         return (
-          <article key={study.organizationName + study.title + study.startDate}>
+          <article key={study.id}>
             <div className="when">{period(study.startDate, study.endDate, language)}</div>
             <div>
               <h3>{study.title}</h3>

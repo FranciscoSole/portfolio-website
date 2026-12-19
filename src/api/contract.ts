@@ -4,7 +4,7 @@ import { isLanguageCode } from '../i18n';
 const text = z.string().trim().min(1);
 const httpUrl = z.url({ protocol: /^https?$/ });
 const assetUrl = z.union([httpUrl, z.string().regex(/^\/(?!\/)[^\\\s]+$/)]);
-const date = z.iso.date().nullable();
+const date = z.iso.date();
 
 export const languages = z
   .object({
@@ -30,36 +30,36 @@ const profile = z.object({
 const layer = z.object({ label: text, title: text, description: text });
 const technology = z.object({ technology: text, category: text });
 const employment = z.object({
-  id: z.union([z.number(), text]),
+  id: z.int(),
   companyName: text,
   position: text,
   location: z.string().nullish(),
   description: z.string().nullish(),
   startDate: date,
-  endDate: date,
-  technologies: z.array(technology).default([]),
-  highlights: z
-    .array(
-      z.object({
-        id: z.int().optional(),
-        categoryId: z.int().optional(),
-        categoryOrder: z.int().optional(),
-        type: text.nullish(),
-        featured: z.boolean().default(true),
-        itemInformation: text,
-      }),
-    )
-    .default([]),
+  endDate: date.nullable(),
+  technologies: z.array(technology),
+  highlights: z.array(
+    z.object({
+      id: z.int(),
+      categoryId: z.int(),
+      categoryOrder: z.int(),
+      type: text,
+      featured: z.boolean(),
+      itemInformation: text,
+    }),
+  ),
 });
 const study = z.object({
+  id: z.int(),
   title: text,
   organizationName: text,
   startDate: date,
-  endDate: date,
+  endDate: date.nullable(),
   progress: z.int().min(0).max(100).nullish(),
   expectedEndYear: z.int().nullish(),
 });
 const certificate = z.object({
+  id: z.int(),
   certification: text,
   issuer: text,
   issueDate: date,
@@ -67,22 +67,15 @@ const certificate = z.object({
   credentialUrl: httpUrl.nullish(),
 });
 
-// During a rolling upgrade the previous API returns technologies only inside jobs and projects.
-export const portfolio = z
-  .object({
-    profile: profile.nullish(),
-    // Only attach interactions to a complete set of diagram layers.
-    layers: z.array(layer).length(3).catch([]),
-    jobs: z.array(employment),
-    studies: z.array(study),
-    certifications: z.array(certificate),
-    technologies: z.array(technology).optional(),
-    projects: z.array(z.object({ technologies: z.array(technology).default([]) })).default([]),
-  })
-  .transform(({ projects, technologies, ...data }) => ({
-    ...data,
-    technologies: technologies ?? [...data.jobs, ...projects].flatMap((item) => item.technologies),
-  }));
+export const portfolio = z.object({
+  profile,
+  // Only attach interactions to a complete set of diagram layers.
+  layers: z.array(layer).length(3).catch([]),
+  jobs: z.array(employment),
+  studies: z.array(study),
+  certifications: z.array(certificate),
+  technologies: z.array(technology),
+});
 
 export type Portfolio = z.output<typeof portfolio>;
 export type LanguageOption = z.output<typeof languages>[number];

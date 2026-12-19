@@ -16,11 +16,8 @@ export function CertificatesGrid({
 
   function certificate(item: Certification) {
     return (
-      <article
-        key={item.credentialId ?? item.credentialUrl ?? item.certification + item.issuer}
-        className="certificate"
-      >
-        <time dateTime={item.issueDate ?? undefined}>{formatMonth(item.issueDate, language)}</time>
+      <article key={item.id} className="certificate">
+        <time dateTime={item.issueDate}>{formatMonth(item.issueDate, language)}</time>
         <div>
           <h4>{item.certification}</h4>
           <p>{item.issuer}</p>

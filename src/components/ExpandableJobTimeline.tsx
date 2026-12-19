@@ -10,7 +10,7 @@ function Highlights({ items }: { items: Job['highlights'] }) {
   return (
     <ul className="tasks">
       {items.map(({ id, itemInformation }) => (
-        <li key={id ?? itemInformation}>{itemInformation}</li>
+        <li key={id}>{itemInformation}</li>
       ))}
     </ul>
   );
@@ -19,15 +19,15 @@ function Highlights({ items }: { items: Job['highlights'] }) {
 type JobProps = { job: Job; language: LanguageCode };
 
 export function JobDetails({ job, language }: JobProps) {
-  const groups = groupBy(job.highlights, (item) => item.categoryId ?? item.type)
-    .map(([key, items]) => ({ key, items, name: items[0].type, order: items[0].categoryOrder ?? 0 }))
+  const groups = groupBy(job.highlights, (item) => item.categoryId)
+    .map(([key, items]) => ({ key, items, name: items[0].type, order: items[0].categoryOrder }))
     .sort((a, b) => a.order - b.order);
 
   return (
     <>
       {groups.map(({ key, name, items }) => (
-        <div key={key ?? 'other'}>
-          {name && <h4>{name}</h4>}
+        <div key={key}>
+          <h4>{name}</h4>
           <Highlights items={items} />
         </div>
       ))}

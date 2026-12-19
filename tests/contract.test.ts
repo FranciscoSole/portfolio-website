@@ -3,8 +3,17 @@ import { languages, portfolio } from '../src/api/contract';
 import { getPortfolio } from '../src/api/client';
 import { period } from '../src/i18n';
 
-const empty = { jobs: [], studies: [], certifications: [] };
-const job = { id: 42, companyName: 'Example', position: 'Engineer', startDate: '2024-02-01', endDate: null };
+const profile = { name: 'Example', role: 'Engineer', intro: 'Example' };
+const empty = { profile, jobs: [], studies: [], certifications: [], technologies: [], layers: [] };
+const job = {
+  id: 42,
+  companyName: 'Example',
+  position: 'Engineer',
+  startDate: '2024-02-01',
+  endDate: null,
+  highlights: [],
+  technologies: [],
+};
 
 describe('portfolio response', () => {
   it('accepts supported active languages and rejects an unusable list', () => {
@@ -20,24 +29,21 @@ describe('portfolio response', () => {
   });
 
   it('keeps each highlighted item and its order without depending on text or ids', () => {
+    const category = { categoryId: 8, categoryOrder: 1, type: 'Examples' };
     const highlights = [
-      { id: 9, featured: true, itemInformation: 'Impact' },
-      { id: 1, featured: true, itemInformation: 'Ownership' },
-      { id: 7, featured: false, itemInformation: 'Other responsibilities' },
+      { ...category, id: 9, featured: true, itemInformation: 'Impact' },
+      { ...category, id: 1, featured: true, itemInformation: 'Ownership' },
+      { ...category, id: 7, featured: false, itemInformation: 'Other responsibilities' },
     ];
     const result = portfolio.parse({ ...empty, jobs: [{ ...job, highlights }] });
     expect(result.jobs[0].highlights).toEqual(highlights);
   });
 
-  it('accepts legacy v1 responses without listing projects', () => {
-    const technology = { technology: 'Example', category: 'Example group' };
-    const legacy = portfolio.parse({
-      ...empty,
-      jobs: [job],
-      projects: [{ project: 'Example', technologies: [technology] }],
-    });
-    expect(legacy.technologies).toEqual([technology]);
-    expect(legacy).not.toHaveProperty('projects');
+  it('requires a profile, an independent technology catalog and explicit highlight metadata', () => {
+    expect(portfolio.safeParse({ ...empty, profile: undefined }).success).toBe(false);
+    expect(portfolio.safeParse({ ...empty, technologies: undefined }).success).toBe(false);
+    const highlights = [{ itemInformation: 'Example', type: 'Impact' }];
+    expect(portfolio.safeParse({ ...empty, jobs: [{ ...job, highlights }] }).success).toBe(false);
   });
 
   it('honors an explicit empty stack and handles null end dates', () => {
@@ -53,12 +59,20 @@ describe('portfolio response', () => {
 
   it('rejects invalid dates, malformed payloads, unsafe URLs and out of range progress', () => {
     expect(portfolio.safeParse({ error: 'Unavailable' }).success).toBe(false);
-    expect(portfolio.safeParse({ ...empty, jobs: [{ ...job, startDate: '2025-02-30' }] }).success).toBe(false);
-    const profile = { name: 'Example', role: 'Engineer', intro: 'Example' };
+    expect(portfolio.safeParse({ ...empty, jobs: [{ ...job, startDate: '2025-02-30' }] }).success).toBe(
+      false,
+    );
     for (const resumeUrl of ['javascript:bad', '//invalid.test', '/\\invalid.test']) {
       expect(portfolio.safeParse({ ...empty, profile: { ...profile, resumeUrl } }).success).toBe(false);
     }
-    const study = { title: 'A', organizationName: 'B', startDate: null, endDate: null, progress: 101 };
+    const study = {
+      id: 1,
+      title: 'A',
+      organizationName: 'B',
+      startDate: '2025-02-10',
+      endDate: null,
+      progress: 101,
+    };
     expect(portfolio.safeParse({ ...empty, studies: [study] }).success).toBe(false);
   });
 });
