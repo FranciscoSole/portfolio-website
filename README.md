@@ -1,0 +1,29 @@
+# Portfolio web
+
+Interfaz bilingüe para presentar experiencia en ingeniería backend. Permite explorar un diagrama de servicios, comparar responsabilidades y resultados por empleo, consultar tecnologías y acceder a formación y credenciales. React y TypeScript renderizan los datos que entrega `portfolio-backend`.
+
+## Primer inicio
+
+1. Usá Node.js 24. En el backend, prepará la base y levantá la API. Comprobá que `GET /api/v1/languages` devuelva al menos un idioma con perfil.
+2. Desde la raíz del frontend, ejecutá `npm install` y `npm run dev`. Abrí la dirección que imprime Vite. El servidor de desarrollo redirige `/api` al puerto 3000 de la máquina local.
+3. Si usás otra API, copiá [.env.example](.env.example) a `.env.local`, configurá `VITE_API_BASE_URL` con el origen y reiniciá Vite. Las rutas también se pueden configurar. Toda variable `VITE_*` llega al navegador. Usá únicamente valores públicos.
+4. Si el perfil ofrece una descarga local, colocá el PDF correspondiente en [public](public/README.md) antes de compilar.
+
+## Guía del repositorio
+
+| Ruta | Qué se mantiene ahí |
+| --- | --- |
+| [src](src/README.md) | Página, idioma, navegación y estado de las consultas. |
+| [src/api](src/api/README.md) | Cliente HTTP, validación y tipos compartidos. |
+| [src/components](src/components/README.md) | Componentes del perfil, la experiencia y la formación. |
+| [src/styles](src/styles/README.md) | Estilos de cada sección y adaptación a pantallas pequeñas. |
+| [public](public/README.md) | Recursos que Vite publica con su nombre original. |
+| [tests](tests/README.md) | Casos de prueba de datos e interfaz. |
+
+`index.html` contiene el punto de montaje y los metadatos iniciales. `package.json` define dependencias y comandos. `tsconfig.json` configura el chequeo estricto de tipos y `vite.config.ts` habilita React y el proxy local. `.gitignore` excluye los archivos locales, los PDF y la compilación.
+
+## Verificación y publicación
+
+Ejecutá `npm test` y `npm run build`. El segundo comando valida los tipos y genera `dist/`. Para servir la interfaz desde Express, dejá vacío el origen de la API y configurá `PUBLIC_DIR` del backend con la ruta a `dist/`, o copiá su contenido al directorio público del servidor. Si los servicios se publican por separado, configurá el origen de la API antes de compilar.
+
+`npm run preview` sirve la compilación sin el proxy de desarrollo. Para probar el flujo completo con rutas relativas usá Express. Los cambios de contenido se realizan en la base de datos. Solo hace falta volver a compilar cuando cambia el código, la configuración de Vite o un recurso incluido en la web.
