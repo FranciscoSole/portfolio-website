@@ -11,19 +11,26 @@
   font-display: swap;
 }
 :root {
-  --ink: #10141d;
-  --text: #485465;
-  --muted: #576478;
-  --blue: #2359f5;
-  --line: #dce2ec;
-  --pale: #f7f9fd;
+  color-scheme: light dark;
+  --paper: light-dark(#fff, #0a101c);
+  --surface: light-dark(#fff, #151f33);
+  --pale: light-dark(#f7f9fd, #10192a);
+  --ink: light-dark(#10141d, #f1f5ff);
+  --text: light-dark(#485465, #c3cee1);
+  --muted: light-dark(#576478, #a1b0ca);
+  --blue: light-dark(#2359f5, #84adff);
+  --link: light-dark(#2251ce, #98baff);
+  --primary: light-dark(#2359f5, #2454df);
+  --tint: light-dark(#edf4ff, #192e53);
+  --line: light-dark(#dce2ec, #283651);
+  --edge: light-dark(#cbd8f1, #354d73);
   --mono: 'IBM Plex Mono', monospace;
   --sans: Manrope, Arial, sans-serif;
   --bar-height: 82px;
   --width: 1184px;
   font-family: 'Plex Sans', Arial, sans-serif;
   color: var(--ink);
-  background: #fff;
+  background: var(--paper);
   font-synthesis: none;
   -webkit-font-smoothing: antialiased;
 }
@@ -92,7 +99,7 @@ summary:focus-visible,
 }
 ::selection {
   color: #fff;
-  background: var(--blue);
+  background: var(--primary);
 }
 h1,
 h2,
@@ -133,7 +140,7 @@ p {
   top: 10px;
   z-index: 10;
   padding: 10px;
-  background: #fff;
+  background: var(--paper);
 }
 .button {
   display: inline-flex;
@@ -152,7 +159,7 @@ p {
 .button.primary {
   padding: 0 21px;
   height: 49px;
-  background: var(--blue);
+  background: var(--primary);
   box-shadow:
     inset 0 1px 1px #ffffff4d,
     0 3px 7px #194bda1a;
@@ -163,10 +170,11 @@ p {
 .button.dark {
   padding: 0 17px;
   height: 42px;
+  color: var(--paper);
   background: var(--ink);
 }
 .button.dark:hover {
-  background: #283752;
+  background: light-dark(#283752, #c7dbff);
 }
 
 .when {

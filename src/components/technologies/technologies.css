@@ -7,10 +7,10 @@
 }
 .tags li {
   font: 500 12px/1.5 var(--mono);
-  color: #354965;
+  color: var(--text);
   padding: 4px 9px;
   border-radius: 5px;
-  border: 1px solid #dae2ef;
+  border: 1px solid var(--line);
   background: var(--pale);
 }
 .matrix {
@@ -29,7 +29,7 @@
   letter-spacing: -0.025em;
 }
 .category .tags li {
-  color: #263650;
+  color: light-dark(#263650, #d2dff7);
   padding: 5px 10px;
   font-size: 13px;
 }

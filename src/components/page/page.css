@@ -7,7 +7,7 @@
   padding: 64px 0 74px;
 }
 .chapter:nth-child(even) {
-  background: #f8fafe;
+  background: var(--pale);
 }
 .chapter-title {
   display: flex;
@@ -37,7 +37,7 @@
   color: var(--muted);
 }
 .offline button {
-  color: #2255dc;
+  color: var(--link);
   text-decoration: underline;
   padding: 8px;
 }

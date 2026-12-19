@@ -19,18 +19,18 @@ export function DrawingTools() {
         <ellipse cx="322" cy="260" rx="385" ry="267" fill="url(#fade)" />
       </mask>
       <linearGradient id="ceramic" x1="0" y1="0" x2=".9" y2="1">
-        <stop stopColor="#e2e9f5" />
-        <stop offset=".57" stopColor="#fff" />
-        <stop offset="1" stopColor="#f1f5fd" />
+        <stop stopColor="light-dark(#e2e9f5, #283d62)" />
+        <stop offset=".57" stopColor="light-dark(#fff, #293b5a)" />
+        <stop offset="1" stopColor="light-dark(#f1f5fd, #172744)" />
       </linearGradient>
       <linearGradient id="alloy">
-        <stop stopColor="#dae3f4" />
-        <stop offset=".02" stopColor="#fff" />
-        <stop offset=".48" stopColor="#edf2fc" />
-        <stop offset=".5" stopColor="#e1e9f9" />
-        <stop offset=".53" stopColor="#b6c7e2" />
-        <stop offset=".96" stopColor="#dbe5f5" />
-        <stop offset="1" stopColor="#c8d4e9" />
+        <stop stopColor="light-dark(#dae3f4, #2e4569)" />
+        <stop offset=".02" stopColor="light-dark(#fff, #293b5a)" />
+        <stop offset=".48" stopColor="light-dark(#edf2fc, #283a56)" />
+        <stop offset=".5" stopColor="light-dark(#e1e9f9, #233555)" />
+        <stop offset=".53" stopColor="light-dark(#b6c7e2, #132238)" />
+        <stop offset=".96" stopColor="light-dark(#dbe5f5, #1f304e)" />
+        <stop offset="1" stopColor="light-dark(#c8d4e9, #2b3c60)" />
       </linearGradient>
       <linearGradient id="glass" x1=".1" y1="1" x2="1" y2=".05">
         <stop stopColor="#588fff" />
@@ -92,7 +92,7 @@ export function CircuitBoard() {
   return (
     <>
       <rect x="-50" y="0" width="750" height="520" fill="url(#iso)" mask="url(#blueprint)" opacity=".58" />
-      <g stroke="#a3b9e1" strokeWidth=".85" fill="none">
+      <g stroke="light-dark(#a3b9e1, #426194)" strokeWidth=".85" fill="none">
         {traces.map((d, i) => (
           <g key={d}>
             <path d={d} />
@@ -125,10 +125,10 @@ export function CircuitBoard() {
           r={i % 3 ? 3 : 3.8}
           stroke="#5084fb"
           strokeWidth="1.25"
-          fill={i % 3 ? 'white' : '#2663ff'}
+          fill={i % 3 ? 'var(--paper)' : '#2663ff'}
         />
       ))}
-      <g stroke="#8eabdf">
+      <g stroke="light-dark(#8eabdf, #5378ae)">
         {[
           [124, 57],
           [454, 41],
@@ -146,7 +146,7 @@ export function CircuitBoard() {
       <g transform="translate(321 391)" fill="#5c80cd" opacity=".28" filter="url(#soft)">
         <use href="#lid" />
       </g>
-      <g stroke="#7096d5" fill="none" strokeDasharray="4 5">
+      <g stroke="light-dark(#7096d5, #3b5481)" fill="none" strokeDasharray="4 5">
         <path d="M144 98V401M498 101V403M321 27V496" />
         <use href="#lid" x="321" y="385" />
       </g>
@@ -155,7 +155,7 @@ export function CircuitBoard() {
 }
 
 export function Board({ top, highlighted }: { top: boolean; highlighted: boolean }) {
-  const trace = highlighted ? '#acd0ff' : '#92a9d2';
+  const trace = highlighted ? '#acd0ff' : 'light-dark(#92a9d2, #5d79a7)';
   return (
     <g transform={plane}>
       <rect
@@ -165,7 +165,7 @@ export function Board({ top, highlighted }: { top: boolean; highlighted: boolean
         height="170"
         rx="5"
         fill="none"
-        stroke={highlighted ? '#91c6ff' : '#728fbc'}
+        stroke={highlighted ? '#91c6ff' : 'var(--board-line)'}
         strokeWidth=".9"
       />
       {[
@@ -177,7 +177,7 @@ export function Board({ top, highlighted }: { top: boolean; highlighted: boolean
         <g
           key={x + '-' + y}
           transform={`translate(${x} ${y})`}
-          fill={highlighted ? '#1b51e7' : '#f8faff'}
+          fill={highlighted ? '#1b51e7' : 'var(--surface)'}
           stroke={highlighted ? '#afdcff' : '#839abd'}
         >
           <circle r="3.3" />
@@ -204,14 +204,14 @@ export function Board({ top, highlighted }: { top: boolean; highlighted: boolean
           <path
             d="m55 65 25 25-25 25m35 -1h37"
             fill="none"
-            stroke={highlighted ? '#043be4' : '#cbd8f1'}
+            stroke={highlighted ? '#043be4' : 'var(--edge)'}
             strokeWidth="11"
             transform="translate(1 3)"
           />
           <path
             d="m55 65 25 25-25 25m35 -1h37"
             fill="none"
-            stroke={highlighted ? 'white' : '#728fbc'}
+            stroke={highlighted ? 'white' : 'light-dark(#728fbc, #95afd9)'}
             strokeWidth="11"
             strokeLinejoin="round"
           />
@@ -225,7 +225,7 @@ export function Board({ top, highlighted }: { top: boolean; highlighted: boolean
           </g>
           {row(4).map((i) => (
             <g key={i} transform={`translate(${27 + i * 34} 130)`}>
-              <rect width="24" height="31" rx="2" stroke={trace} fill={highlighted ? '#174be1' : '#ebf1ff'} />
+              <rect width="24" height="31" rx="2" stroke={trace} fill={highlighted ? '#174be1' : 'light-dark(#ebf1ff, #223553)'} />
               {row(5).map((k) => (
                 <path key={k} d={`M4 ${4 + k * 4}h16`} stroke={trace} />
               ))}
@@ -240,7 +240,7 @@ export function Board({ top, highlighted }: { top: boolean; highlighted: boolean
 
 export function Front({ level, highlighted }: { level: number; highlighted: boolean }) {
   const ink = highlighted ? '#a0cbff' : '#7087ab';
-  const dark = highlighted ? '#062dab' : '#607caa';
+  const dark = highlighted ? '#062dab' : 'light-dark(#607caa, #112039)';
   const light = highlighted ? '#fff' : 'var(--blue)';
   return (
     <g transform="matrix(1 .52 0 1 -180 0)">
@@ -253,7 +253,7 @@ export function Front({ level, highlighted }: { level: number; highlighted: bool
       {level === 2
         ? row(3).map((i) => (
             <g key={i} transform={`translate(${83 + i * 29} 8)`}>
-              <rect width="24" height="18" rx="2" stroke={ink} fill={highlighted ? '#386cff' : '#c4d2eb'} />
+              <rect width="24" height="18" rx="2" stroke={ink} fill={highlighted ? '#386cff' : 'light-dark(#c4d2eb, #345280)'} />
               <rect x="3" y="3" width="18" height="10" rx="1" fill={dark} />
               <path d="M4 15h4m1 0h4" stroke={light} strokeWidth="1.5" />
             </g>
@@ -266,7 +266,7 @@ export function Front({ level, highlighted }: { level: number; highlighted: bool
 
 export function LayerGuides() {
   return (
-    <g pointerEvents="none" fill="none" stroke="#396ffc" strokeWidth="1.2">
+    <g pointerEvents="none" fill="none" stroke="light-dark(#396ffc, #79a8ff)" strokeWidth="1.2">
       <path d="M435 118l46 -46h52M209 293l-68 -68H95M452 386l31 31h50" />
       <g fill="#245bff" stroke="white" strokeWidth="1.6">
         <circle cx="435" cy="118" r="4.8" />

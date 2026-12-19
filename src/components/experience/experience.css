@@ -15,7 +15,7 @@
   top: 16px;
   left: 6px;
   bottom: -16px;
-  border-left: 1px solid #c7d3ee;
+  border-left: 1px solid var(--edge);
 }
 .dot {
   display: block;
@@ -24,14 +24,14 @@
   position: absolute;
   top: 9px;
   left: 0;
-  border: 2px solid #95a9d6;
+  border: 2px solid light-dark(#95a9d6, #6582b4);
   border-radius: 50%;
   background: var(--pale);
 }
 .dot.current {
   background: var(--blue);
   border-color: var(--blue);
-  box-shadow: 0 0 0 5px #e1eaff;
+  box-shadow: 0 0 0 5px var(--tint);
 }
 .job .when {
   grid-area: period;
@@ -54,7 +54,7 @@
 }
 .job-info svg {
   flex: none;
-  color: #637798;
+  color: light-dark(#637798, #9db4da);
 }
 .job h3 {
   grid-area: role;
@@ -79,15 +79,15 @@
   display: inline-flex;
   gap: 9px;
   align-items: center;
-  color: #1d4fd5;
+  color: var(--link);
   font: 700 14px var(--sans);
 }
 .job-toggle svg {
   box-sizing: content-box;
   padding: 7px;
   border-radius: 50%;
-  background: white;
-  border: 1px solid #cbd8f1;
+  background: var(--surface);
+  border: 1px solid var(--edge);
   transition:
     color 0.15s,
     background-color 0.15s;
@@ -101,9 +101,9 @@
 .job-toggle:hover svg,
 .job-toggle:focus-visible svg,
 .job-toggle[aria-expanded='true'] svg {
-  background: var(--blue);
+  background: var(--primary);
   color: white;
-  border-color: var(--blue);
+  border-color: var(--primary);
 }
 .work h4 {
   display: flex;
@@ -113,13 +113,13 @@
   font: 500 13px/1.5 var(--mono);
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: #2352cb;
+  color: var(--link);
 }
 .work h4::after {
   content: '';
   flex: 1;
   height: 1px;
-  background: #d4deef;
+  background: var(--line);
 }
 .tasks {
   padding-left: 19px;

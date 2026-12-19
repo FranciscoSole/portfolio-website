@@ -2,6 +2,7 @@
   pointer-events: none;
 }
 .diagram {
+  --board-line: light-dark(#728fbc, #5373a6);
   width: 113%;
   margin-left: -5%;
   position: relative;
@@ -17,7 +18,7 @@
 }
 .signal {
   stroke-dasharray: 12 88;
-  stroke: #3975ff;
+  stroke: light-dark(#3975ff, #6196ff);
   stroke-width: 1.5;
   animation: pulse 4.8s linear infinite;
 }
@@ -67,8 +68,8 @@
   align-items: center;
   gap: 0.7em;
   padding: 0.6em 0.78em;
-  background: #fff;
-  border: 1px solid #b3c9f8;
+  background: var(--surface);
+  border: 1px solid light-dark(#b3c9f8, #45669c);
   font: 500 clamp(10px, 2cqw, 12.5px)/1 var(--mono);
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -86,14 +87,14 @@
 }
 .callout button.hovered,
 .callout button:focus-visible {
-  background: #edf4ff;
+  background: var(--tint);
   color: var(--blue);
   border-color: var(--blue);
 }
 .callout button[aria-expanded='true'] {
   color: white;
   border-color: var(--blue);
-  background: var(--blue);
+  background: var(--primary);
 }
 .callout button[aria-expanded='true'] span {
   color: white;
@@ -107,15 +108,15 @@
   right: 0;
   width: min(45%, 246px);
   padding: 14px 16px;
-  background: white;
-  border: 1px solid #cbdaf7;
+  background: var(--surface);
+  border: 1px solid var(--edge);
   border-radius: 9px;
   box-shadow: 0 10px 24px #233a741a;
   pointer-events: none;
 }
 .layer-detail strong {
   font: 500 12px/1.4 var(--mono);
-  color: #154ada;
+  color: var(--link);
 }
 .layer-detail p {
   font-size: 14px;
@@ -161,7 +162,6 @@
     margin: 2px 0 32px;
     pointer-events: auto;
     box-shadow: none;
-    background: #f6f9ff;
   }
   .layer-0,
   .layer-2 {

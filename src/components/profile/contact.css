@@ -1,7 +1,8 @@
 #contact {
   padding: 74px 0 34px;
   color: white;
-  background: #0e1524;
+  background: light-dark(#0e1524, #070c15);
+  border-top: 1px solid #1b263c;
 }
 #contact .eyebrow,
 #contact h2 span,

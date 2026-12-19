@@ -1,4 +1,10 @@
 <svg viewBox="0 0 68 36" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    @media (prefers-color-scheme: dark) {
+      g { fill: #f2f5ff; }
+      path:last-child { fill: #84aaff; }
+    }
+  </style>
   <g fill="#11151e" transform="translate(8 2) skewX(-14)">
     <path d="M0 32V0h26v7H8.5v6H23v7H8.5v12Z"/>
     <path d="M26 32v-7h16.5c4 0 4-5.4 0-5.4h-6C23 19.6 23 0 36.5 0H54v7H37.5c-4 0-4 5.4 0 5.4h6C57 12.4 57 32 43.5 32Z"/>

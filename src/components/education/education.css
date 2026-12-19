@@ -22,7 +22,7 @@
   gap: 7px;
   min-height: 36px;
   font: 700 14px var(--sans);
-  color: #2255dc;
+  color: var(--link);
 }
 .certificates summary:hover,
 .certificate a:hover {
@@ -39,7 +39,7 @@
   padding-top: 0;
 }
 .studies .progress {
-  color: #2451cc;
+  color: var(--link);
   font: 500 13px/1.6 var(--mono);
   margin-top: 8px;
 }

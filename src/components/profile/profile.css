@@ -1,6 +1,6 @@
 .intro {
   overflow: clip;
-  background: radial-gradient(ellipse 39% 66% at 74% 53%, #edf4ff, transparent);
+  background: radial-gradient(ellipse 39% 66% at 74% 53%, var(--tint), transparent);
 }
 .hero {
   display: grid;
@@ -69,7 +69,7 @@
   gap: 7px;
   margin-left: 10px;
   padding-left: 17px;
-  border-left: 1px solid #cbd3df;
+  border-left: 1px solid var(--line);
 }
 .hero-actions {
   gap: clamp(20px, 2.3vw, 35px);
@@ -127,7 +127,7 @@
 
 @media (max-width: 780px) {
   .intro {
-    background: radial-gradient(ellipse 60% 32% at 50% 74%, #eff5ff, transparent);
+    background: radial-gradient(ellipse 60% 32% at 50% 74%, var(--tint), transparent);
   }
   .hero {
     display: block;

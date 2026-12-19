@@ -2,7 +2,7 @@
   position: sticky;
   top: 0;
   z-index: 5;
-  background: #fffffff5;
+  background: light-dark(#fffffff5, #0a101cf5);
   border-bottom: 1px solid var(--line);
   backdrop-filter: blur(16px);
 }
@@ -101,7 +101,7 @@
     padding: 14px 5%;
     height: auto;
     width: 100%;
-    background: white;
+    background: var(--surface);
     border-block: 1px solid var(--line);
     box-shadow: 0 14px 18px #2438750f;
   }
