@@ -2,6 +2,7 @@
 
 - [Navigation.tsx](Navigation.tsx) dibuja la barra, el enlace de contacto y el menú móvil. Recibe los enlaces y el selector de idioma. Al abrir una preferencia se cierra la navegación móvil.
 - [LanguageSelector.tsx](LanguageSelector.tsx) ofrece los idiomas publicados cuando hay más de uno.
+- [ThemeSelector.tsx](ThemeSelector.tsx) permite elegir Sistema, Claro u Oscuro y usa [useTheme](../../hooks/useTheme.ts) para aplicar la preferencia.
 - [PreferenceMenu.tsx](PreferenceMenu.tsx) comparte el botón, el indicador de selección y la navegación con flechas, Inicio, Fin y Escape. Al cerrar devuelve el foco sin desplazar la barra.
 - [useActiveSection.ts](useActiveSection.ts) sigue los identificadores de los enlaces visibles y señala el contacto al llegar al pie. Actualiza las referencias cuando cambian las secciones.
 

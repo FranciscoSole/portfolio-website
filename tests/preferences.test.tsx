@@ -1,6 +1,8 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { expect, it, vi } from 'vitest';
 import { LanguageSelector } from '../src/components/navigation/LanguageSelector';
+import { ThemeSelector } from '../src/components/navigation/ThemeSelector';
+import { translations } from '../src/i18n/messages';
 
 const languages = [
   { code: 'ESP', language: 'Español' },
@@ -22,4 +24,14 @@ it('announces the current language and keeps the menu closed initially', () => {
   expect(html).toContain('aria-haspopup="menu"');
   expect(html).toContain('aria-expanded="false"');
   expect(html).not.toContain('role="menuitemradio"');
+});
+
+it('defaults to the system setting and announces a saved theme in the current language', () => {
+  expect(renderToStaticMarkup(<ThemeSelector copy={translations.ENG} />)).toContain('Theme · System');
+  vi.stubGlobal('document', { documentElement: { style: { colorScheme: 'dark' } } });
+  try {
+    expect(renderToStaticMarkup(<ThemeSelector copy={translations.ESP} />)).toContain('Tema · Oscuro');
+  } finally {
+    vi.unstubAllGlobals();
+  }
 });

@@ -2,6 +2,7 @@ import { useCallback, useRef, useState, type ReactNode } from 'react';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import type { Copy } from '../../i18n/messages';
 import { useDismiss } from '../../hooks/useDismiss';
+import { ThemeSelector } from './ThemeSelector';
 import { useActiveSection, type SectionLink } from './useActiveSection';
 
 interface NavigationProps {
@@ -56,6 +57,7 @@ export function Navigation({ sections, hasContact, name, copy, languageSelector 
         </nav>
         <div className="bar-actions" onFocus={close} onPointerDown={close}>
           <div className="preferences">
+            <ThemeSelector copy={copy} />
             {languageSelector}
           </div>
           {hasContact && (

@@ -2,9 +2,11 @@
 
 [index.css](index.css) declara el orden de las hojas. [base.css](base.css) define fuentes, variables, anchos, períodos, botones, foco de teclado y movimiento reducido. Los estilos de cada módulo se mantienen junto a sus componentes y contienen sus propias reglas para pantallas pequeñas.
 
+La paleta de [base.css](base.css) usa `light-dark()` con `color-scheme: light dark` para seguir la preferencia del navegador. [index.html](../../index.html) aplica el tema guardado antes del primer renderizado. Para agregar colores reutilizables, definí ambos tonos en la misma variable y verificá el contraste en los dos modos.
+
 | Módulo | Hoja |
 | --- | --- |
-| Navegación | [Barra y selector de idioma](../components/navigation/navigation.css) |
+| Navegación | [Barra, tema e idioma](../components/navigation/navigation.css) |
 | Perfil | [Presentación y enlaces](../components/profile/profile.css) y [pie de contacto](../components/profile/contact.css) |
 | Diagrama | [Superficies, etiquetas y detalle](../components/diagram/diagram.css) |
 | Página | [Secciones, carga y errores](../components/page/page.css) |
