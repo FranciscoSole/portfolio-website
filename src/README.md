@@ -10,7 +10,7 @@ Los [hooks](hooks/README.md) coordinan el perfil y los metadatos del documento. 
 | --- | --- |
 | [i18n](i18n/README.md) | Para traducir la interfaz, incorporar un idioma o ajustar los períodos de empleo y estudio. |
 | `groupBy.ts` | Para cambiar cómo se agrupan elementos conservando el orden de entrada. Lo usan experiencia y tecnologías. |
-| `styles.css` | Para ajustar fuentes, colores, estructura general, navegación y accesibilidad. |
+| [styles](styles/README.md) | Para ajustar estilos globales y consultar las hojas por módulo. |
 | `vite-env.d.ts` | Para declaraciones de tipos de Vite. Los valores de configuración se guardan fuera del código. |
 
-Las respuestas atraviesan [api](api/README.md) antes de llegar a los [componentes](components/README.md). Para cambios visuales de una sección consultá [styles](styles/README.md).
+Las respuestas atraviesan [api](api/README.md) antes de llegar a los [componentes](components/README.md).

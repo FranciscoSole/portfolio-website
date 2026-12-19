@@ -1,0 +1,183 @@
+.diagram.static .server-target {
+  pointer-events: none;
+}
+.diagram {
+  width: 113%;
+  margin-left: -5%;
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+}
+.diagram-face {
+  position: relative;
+}
+.diagram-face > svg {
+  width: 100%;
+  overflow: visible;
+}
+.signal {
+  stroke-dasharray: 12 88;
+  stroke: #3975ff;
+  stroke-width: 1.5;
+  animation: pulse 4.8s linear infinite;
+}
+.server-target {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.server {
+  transition:
+    transform 0.2s ease-out,
+    filter 0.2s;
+}
+.server.hovered {
+  transform: translateY(-5px);
+  filter: drop-shadow(0 5px 4px #2359f54d);
+}
+.server.selected {
+  transform: translateY(-9px);
+  filter: drop-shadow(0 7px 6px #2359f575);
+}
+@keyframes pulse {
+  from {
+    stroke-dashoffset: 12;
+  }
+  to {
+    stroke-dashoffset: -88;
+  }
+}
+.callout {
+  position: absolute;
+  transform: translateY(-50%);
+}
+.layer-0 {
+  left: 83%;
+  top: 13.85%;
+}
+.layer-1 {
+  right: 84.8%;
+  top: 43.27%;
+}
+.layer-2 {
+  left: 83%;
+  top: 80.2%;
+}
+.callout button {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  padding: 0.6em 0.78em;
+  background: #fff;
+  border: 1px solid #b3c9f8;
+  font: 500 clamp(10px, 2cqw, 12.5px)/1 var(--mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-radius: 5px;
+  box-shadow: 0 2px 4px #2d61c309;
+}
+.callout button::before {
+  content: '';
+  position: absolute;
+  inset: -7px 0;
+}
+.callout button span {
+  color: var(--blue);
+  font-size: 1.2em;
+}
+.callout button.hovered,
+.callout button:focus-visible {
+  background: #edf4ff;
+  color: var(--blue);
+  border-color: var(--blue);
+}
+.callout button[aria-expanded='true'] {
+  color: white;
+  border-color: var(--blue);
+  background: var(--blue);
+}
+.callout button[aria-expanded='true'] span {
+  color: white;
+}
+.layer-detail:empty {
+  display: none;
+}
+.layer-detail {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  width: min(45%, 246px);
+  padding: 14px 16px;
+  background: white;
+  border: 1px solid #cbdaf7;
+  border-radius: 9px;
+  box-shadow: 0 10px 24px #233a741a;
+  pointer-events: none;
+}
+.layer-detail strong {
+  font: 500 12px/1.4 var(--mono);
+  color: #154ada;
+}
+.layer-detail p {
+  font-size: 14px;
+  line-height: 1.46;
+  margin-top: 5px;
+}
+.detail-0 {
+  top: calc(13.85% + 25px);
+}
+.detail-1 {
+  top: calc(43.27% + 25px);
+  left: 0;
+}
+.detail-2 {
+  bottom: calc(19.8% + 25px);
+}
+
+@media (max-width: 1050px) {
+  .diagram {
+    width: 109%;
+  }
+}
+
+@media (max-width: 920px) {
+  .layer-0,
+  .layer-2 {
+    left: 81%;
+  }
+  .layer-1 {
+    right: 81%;
+  }
+}
+
+@media (max-width: 780px) {
+  .diagram {
+    max-width: 475px;
+    margin: 6px auto 19px;
+    width: 100%;
+  }
+  .layer-detail {
+    position: static;
+    width: 100%;
+    margin: 2px 0 32px;
+    pointer-events: auto;
+    box-shadow: none;
+    background: #f6f9ff;
+  }
+  .layer-0,
+  .layer-2 {
+    left: auto;
+    right: 0;
+  }
+  .layer-1 {
+    right: auto;
+    left: 0;
+  }
+}
+
+@media (max-width: 490px) {
+  .callout button {
+    padding: 0.55em;
+    font-size: 10px;
+    gap: 0.35em;
+  }
+}

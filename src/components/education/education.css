@@ -1,0 +1,126 @@
+.studies,
+.certificates {
+  overflow-wrap: anywhere;
+}
+.certificates summary::-webkit-details-marker {
+  display: none;
+}
+.certificates summary svg {
+  transition: transform 0.2s;
+}
+.certificates details[open] > summary svg {
+  transform: rotate(180deg);
+}
+.certificates details:not([open]) > summary span:nth-child(2),
+.certificates details[open] > summary span:first-child:not(.sr-only) {
+  display: none;
+}
+.certificates summary,
+.certificate a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  font: 700 14px var(--sans);
+  color: #2255dc;
+}
+.certificates summary:hover,
+.certificate a:hover {
+  color: var(--ink);
+}
+.studies article,
+.certificate {
+  display: grid;
+  grid-template-columns: 28% 1fr;
+  padding: 26px 0;
+  border-bottom: 1px solid var(--line);
+}
+.studies article:first-child {
+  padding-top: 0;
+}
+.studies .progress {
+  color: #2451cc;
+  font: 500 13px/1.6 var(--mono);
+  margin-top: 8px;
+}
+.studies h3 {
+  font-size: 21px;
+  margin-bottom: 4px;
+}
+.certificates {
+  margin-top: 54px;
+}
+.certificates h3 {
+  font-size: 29px;
+  margin-bottom: 12px;
+}
+.certificate {
+  grid-template-columns: 28% 1fr auto;
+  padding: 18px 0;
+}
+.certificate h4 {
+  font-size: 17px;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+}
+.certificate p {
+  font-size: 15px;
+}
+.certificate time {
+  font: 500 13px var(--mono);
+  color: var(--muted);
+  text-transform: uppercase;
+  padding-top: 5px;
+}
+.certificate a {
+  align-self: center;
+}
+.certificates summary {
+  list-style: none;
+  margin-top: 14px;
+}
+
+@media (max-width: 850px) {
+  .studies article {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .certificate {
+    grid-template-columns: 18% 1fr auto;
+    gap: 15px;
+  }
+}
+
+@media (max-width: 670px) {
+  .studies h3 {
+    font-size: 18px;
+  }
+  .certificates {
+    margin-top: 40px;
+  }
+  .certificates h3 {
+    font-size: 24px;
+  }
+  .certificate {
+    grid-template-columns: 1fr auto;
+    gap: 5px 15px;
+  }
+  .certificate time {
+    font-size: 12px;
+    padding-top: 0;
+  }
+  .certificate a {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    width: 38px;
+    justify-content: center;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+  }
+  .certificate a span {
+    display: none;
+  }
+  .certificate h4 {
+    font-size: 16px;
+  }
+}

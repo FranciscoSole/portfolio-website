@@ -1,21 +1,15 @@
-@import '@fontsource/ibm-plex-mono/latin-500.css';
-@import './styles/profile.css';
-@import './styles/sections.css';
-
 @font-face {
   font-family: Manrope;
   src: url('@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2') format('woff2');
   font-weight: 200 800;
   font-display: swap;
 }
-
 @font-face {
   font-family: 'Plex Sans';
   src: url('@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2') format('woff2');
   font-weight: 100 700;
   font-display: swap;
 }
-
 :root {
   --ink: #10141d;
   --text: #485465;
@@ -33,7 +27,6 @@
   font-synthesis: none;
   -webkit-font-smoothing: antialiased;
 }
-
 * {
   box-sizing: border-box;
 }
@@ -121,23 +114,6 @@ p {
   color: var(--text);
   line-height: 1.62;
 }
-summary {
-  list-style: none;
-}
-summary::-webkit-details-marker {
-  display: none;
-}
-summary svg {
-  transition: transform 0.2s;
-}
-details[open] > summary svg {
-  transform: rotate(180deg);
-}
-details:not([open]) > summary span:nth-child(2),
-details[open] > summary span:first-child:not(.sr-only) {
-  display: none;
-}
-
 .wrap {
   width: min(var(--width), 86%);
   margin-inline: auto;
@@ -193,128 +169,31 @@ details[open] > summary span:first-child:not(.sr-only) {
   background: #283752;
 }
 
-.masthead {
-  position: sticky;
-  top: 0;
-  z-index: 5;
-  background: #fffffff5;
-  border-bottom: 1px solid var(--line);
-  backdrop-filter: blur(16px);
+.when {
+  font: 500 13px/1.5 var(--mono);
+  color: var(--muted);
+  padding-top: 6px;
+  text-transform: uppercase;
 }
-.bar,
-.bar-actions,
-nav,
-.language {
-  display: flex;
-  align-items: center;
-}
-.bar {
-  height: calc(var(--bar-height) - 1px);
-  justify-content: space-between;
-}
-.bar-actions {
-  gap: 26px;
-}
-.bar,
-.language {
-  font: 660 14px var(--sans);
-}
-nav {
-  gap: clamp(24px, 2.7vw, 40px);
-  margin-left: 8%;
-  height: 100%;
-  color: var(--text);
-}
-nav a {
-  position: relative;
-  display: grid;
-  align-items: center;
-  height: 100%;
-}
-nav a[aria-current] {
-  color: var(--blue);
-}
-nav a[aria-current]::after {
-  content: '';
-  position: absolute;
-  bottom: -1px;
-  height: 3px;
-  background: currentColor;
-  width: 100%;
-}
-.language {
-  gap: 6px;
-  font-size: 13px;
-  position: relative;
-  height: 40px;
-}
-.language select {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  opacity: 0;
-}
-.language:hover {
-  color: var(--blue);
-}
-.mobile-menu {
-  display: none;
+
+@media (max-width: 1020px) {
+  .when {
+    font-size: 12px;
+  }
 }
 
 @media (max-width: 1100px) {
   .wrap {
     width: 90%;
   }
-  nav {
-    margin-left: 2%;
-    gap: 23px;
-  }
-  .bar-actions {
-    gap: 20px;
-  }
 }
 
 @media (max-width: 850px) {
+  .when {
+    padding: 0;
+  }
   :root {
     --bar-height: 68px;
-  }
-  .bar img {
-    width: 48px;
-  }
-  .bar-actions {
-    margin-left: auto;
-  }
-  .mobile-menu {
-    display: grid;
-    place-items: center;
-    order: 1;
-    margin-left: 14px;
-    margin-right: -7px;
-    width: 40px;
-    height: 42px;
-  }
-  nav {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    margin: 0;
-    padding: 14px 5%;
-    height: auto;
-    width: 100%;
-    background: white;
-    border-block: 1px solid var(--line);
-    box-shadow: 0 14px 18px #2438750f;
-  }
-  nav.open {
-    display: block;
-  }
-  nav a {
-    height: 48px;
-    font-size: 16px;
-  }
-  nav a[aria-current]::after {
-    display: none;
   }
 }
 
@@ -322,20 +201,11 @@ nav a[aria-current]::after {
   .wrap {
     width: calc(100% - 42px);
   }
-  .bar-actions {
-    gap: 12px;
-  }
   .button.dark {
     padding-inline: 12px;
     height: 37px;
     font-size: 13px;
     gap: 5px;
-  }
-  .mobile-menu {
-    margin-left: 6px;
-  }
-  .language {
-    gap: 4px;
   }
 }
 
@@ -349,20 +219,4 @@ nav a[aria-current]::after {
     animation: none !important;
     transition: none !important;
   }
-}
-
-.page-state {
-  padding: 80px 16px;
-  text-align: center;
-}
-.diagram.static .server-target {
-  pointer-events: none;
-}
-.bio,
-.job,
-.contact-row,
-.matrix,
-.studies,
-.certificates {
-  overflow-wrap: anywhere;
 }

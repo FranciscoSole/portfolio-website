@@ -4,3 +4,5 @@
 - [links.ts](links.ts) deriva los canales visibles del perfil. Su resultado determina si existen el enlace de navegación y el pie.
 - [SocialLinks.tsx](SocialLinks.tsx) dibuja los enlaces tanto en la presentación como en el pie.
 - [Contact.tsx](Contact.tsx) compone el pie. [Email.tsx](Email.tsx) gestiona el portapapeles y selecciona la dirección cuando el navegador impide copiarla.
+
+Los estilos de [presentación](profile.css) y [contacto](contact.css) se mantienen por separado.

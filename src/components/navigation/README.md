@@ -5,3 +5,5 @@
 - [useActiveSection.ts](useActiveSection.ts) sigue los identificadores de los enlaces visibles y señala el contacto al llegar al pie. Actualiza las referencias cuando cambian las secciones.
 
 El menú y el diagrama comparten el [cierre por teclado, foco y puntero](../../hooks/useDismiss.ts).
+
+[navigation.css](navigation.css) contiene los estilos del módulo y sus ajustes para pantallas pequeñas.

@@ -1,0 +1,78 @@
+#contact {
+  padding: 74px 0 34px;
+  color: white;
+  background: #0e1524;
+}
+#contact .eyebrow,
+#contact h2 span,
+#contact a:hover,
+#contact button:hover {
+  color: #80a6ff;
+}
+#contact h2 {
+  font-size: clamp(46px, 5.8vw, 82px);
+  margin: 12px 0;
+  letter-spacing: -0.065em;
+}
+.contact-row,
+.contact-row button,
+.end,
+.end > a {
+  display: flex;
+  align-items: center;
+}
+.contact-row {
+  overflow-wrap: anywhere;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.contact-row a {
+  font: 500 clamp(17px, 2.2vw, 26px) var(--sans);
+  letter-spacing: -0.03em;
+}
+.contact-row button {
+  border: 1px solid #556179;
+  border-radius: 8px;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+}
+.contact-row span {
+  color: #a9c3ff;
+  font-size: 14px;
+}
+.end {
+  margin-top: 68px;
+  padding-top: 25px;
+  border-top: 1px solid #323c51;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.end small,
+.end .socials a svg:last-child {
+  color: #becce1;
+}
+.end > a {
+  gap: 8px;
+  font: 650 14px var(--sans);
+}
+
+@media (max-width: 490px) {
+  #contact {
+    padding-block: 52px 27px;
+  }
+  .end {
+    margin-top: 45px;
+  }
+  .end small {
+    order: 1;
+    width: 100%;
+  }
+}
+
+@media (max-width: 374px) {
+  .contact-row {
+    gap: 8px;
+  }
+}

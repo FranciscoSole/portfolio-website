@@ -14,9 +14,11 @@ Interfaz bilingüe para presentar experiencia en ingeniería backend. Permite ex
 | Ruta | Qué se mantiene ahí |
 | --- | --- |
 | [src](src/README.md) | Página, idioma, navegación y estado de las consultas. |
+| [src/hooks](src/hooks/README.md) | Estado de las consultas, interacción y metadatos del documento. |
+| [src/i18n](src/i18n/README.md) | Textos, selección de idioma y fechas. |
 | [src/api](src/api/README.md) | Cliente HTTP, validación y tipos compartidos. |
-| [src/components](src/components/README.md) | Componentes del perfil, la experiencia y la formación. |
-| [src/styles](src/styles/README.md) | Estilos de cada sección y adaptación a pantallas pequeñas. |
+| [src/components](src/components/README.md) | Componentes y estilos por sección. |
+| [src/styles](src/styles/README.md) | Estilos comunes e índice de las hojas por módulo. |
 | [public](public/README.md) | Recursos que Vite publica con su nombre original. |
 | [tests](tests/README.md) | Casos de prueba de datos e interfaz. |
 
