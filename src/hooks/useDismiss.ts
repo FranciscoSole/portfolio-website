@@ -23,7 +23,7 @@ export function useDismiss<T extends HTMLElement>(
   function onKeyDown(event: KeyboardEvent<T>) {
     if (open && event.key === 'Escape') {
       close();
-      trigger?.current?.focus();
+      trigger?.current?.focus({ preventScroll: true });
     }
   }
 

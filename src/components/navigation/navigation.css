@@ -9,20 +9,22 @@
 .bar,
 .bar-actions,
 .masthead nav,
-.language {
+.preference-trigger {
   display: flex;
   align-items: center;
 }
 .bar {
   height: calc(var(--bar-height) - 1px);
   justify-content: space-between;
+  font: 660 14px var(--sans);
 }
 .bar-actions {
-  gap: 26px;
+  gap: 18px;
 }
-.bar,
-.language {
-  font: 660 14px var(--sans);
+.preferences {
+  display: flex;
+  align-items: center;
+  gap: 4px;
 }
 .masthead nav {
   gap: clamp(24px, 2.7vw, 40px);
@@ -47,20 +49,68 @@
   background: currentColor;
   width: 100%;
 }
-.language {
-  gap: 6px;
+.preference {
   font-size: 13px;
   position: relative;
-  height: 40px;
 }
-.language select {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  opacity: 0;
+.preference-trigger {
+  gap: 6px;
+  height: 44px;
+  padding-inline: 8px;
+  min-width: 40px;
+  justify-content: center;
+  border-radius: 9px;
 }
-.language:hover {
+.preference-trigger:hover,
+.preference-trigger[aria-expanded='true'] {
+  background: var(--tint);
   color: var(--blue);
+}
+.preference-trigger[aria-expanded='true'] .chevron {
+  transform: rotate(180deg);
+}
+.preference-options {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 168px;
+  padding: 5px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  box-shadow: 0 10px 28px #17356c1a, 0 2px 5px #17356c08;
+}
+.preference-options button {
+  display: grid;
+  grid-template-columns: auto 1fr 16px;
+  align-items: center;
+  text-align: left;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 8px;
+}
+.preference-options button span {
+  font: 500 12px var(--mono);
+  color: var(--muted);
+}
+.preference-options button:hover {
+  background: var(--pale);
+}
+.preference-options button[aria-checked='true'] {
+  color: var(--blue);
+  background: var(--tint);
+}
+.preference-options button[aria-checked='true'] span {
+  color: inherit;
+}
+.preference button:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.preference-options button:focus-visible {
+  outline-offset: -2px;
 }
 .mobile-menu {
   display: none;
@@ -72,7 +122,7 @@
     gap: 23px;
   }
   .bar-actions {
-    gap: 20px;
+    gap: 12px;
   }
 }
 
@@ -121,12 +171,38 @@
 
 @media (max-width: 540px) {
   .bar-actions {
-    gap: 12px;
+    gap: 8px;
   }
   .mobile-menu {
     margin-left: 6px;
   }
-  .language {
+  .preference-trigger {
     gap: 4px;
+    padding-inline: 5px;
+  }
+  .preferences {
+    gap: 0;
+  }
+  .preference-options {
+    right: auto;
+    left: -32px;
+  }
+}
+
+@media (max-width: 375px) {
+  .bar img {
+    width: 40px;
+  }
+  .preference-trigger .chevron {
+    display: none;
+  }
+  .bar-actions {
+    gap: 4px;
+  }
+  .mobile-menu {
+    margin-left: 2px;
+  }
+  .preference-options {
+    left: -40px;
   }
 }

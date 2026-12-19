@@ -54,8 +54,10 @@ export function Navigation({ sections, hasContact, name, copy, languageSelector 
             </a>
           ))}
         </nav>
-        <div className="bar-actions">
-          {languageSelector}
+        <div className="bar-actions" onFocus={close} onPointerDown={close}>
+          <div className="preferences">
+            {languageSelector}
+          </div>
           {hasContact && (
             <a
               className="button dark"

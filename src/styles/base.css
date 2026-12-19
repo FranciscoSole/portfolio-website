@@ -56,7 +56,6 @@ body {
 }
 button,
 a,
-select,
 summary {
   font: inherit;
   color: inherit;
@@ -91,8 +90,7 @@ button:hover {
 }
 a:focus-visible,
 button:focus-visible,
-summary:focus-visible,
-.language:focus-within {
+summary:focus-visible {
   outline: 3px solid #769aff;
   outline-offset: 5px;
   border-radius: 3px;
