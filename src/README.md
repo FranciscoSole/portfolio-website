@@ -8,7 +8,7 @@
 
 | Archivo | Cuándo modificarlo |
 | --- | --- |
-| `i18n.ts` | Para traducir la interfaz, incorporar un idioma o ajustar los períodos de empleo y estudio. |
+| [i18n](i18n/README.md) | Para traducir la interfaz, incorporar un idioma o ajustar los períodos de empleo y estudio. |
 | `groupBy.ts` | Para cambiar cómo se agrupan elementos conservando el orden de entrada. Lo usan experiencia y tecnologías. |
 | `styles.css` | Para ajustar fuentes, colores, estructura general, navegación y accesibilidad. |
 | `vite-env.d.ts` | Para declaraciones de tipos de Vite. Los valores de configuración se guardan fuera del código. |

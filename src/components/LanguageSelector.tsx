@@ -1,6 +1,7 @@
 import { ChevronDown, Globe2 } from 'lucide-react';
 import type { LanguageOption } from '../api/contract';
-import { isLanguageCode, translations, type LanguageCode } from '../i18n';
+import { isLanguageCode, languageSettings, type LanguageCode } from '../i18n/languages';
+import { translations } from '../i18n/messages';
 
 interface LanguageSelectorProps {
   languages: readonly LanguageOption[];
@@ -13,7 +14,7 @@ export function LanguageSelector({ languages, language, setLanguage }: LanguageS
   return (
     <label className="language">
       <Globe2 size={17} aria-hidden />
-      <span aria-hidden>{language === 'ESP' ? 'ES' : 'EN'}</span>
+      <span aria-hidden>{languageSettings[language].html.toUpperCase()}</span>
       <ChevronDown size={14} aria-hidden />
       <select
         value={language}

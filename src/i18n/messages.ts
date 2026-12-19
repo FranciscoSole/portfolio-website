@@ -1,3 +1,5 @@
+import type { LanguageCode } from './languages';
+
 export const translations = {
   ESP: {
     skip: 'Saltar al contenido',
@@ -24,7 +26,7 @@ export const translations = {
     back: 'Volver arriba',
     loading: 'Cargando portfolio…',
     error: 'No se pudo cargar el portfolio.',
-    progress: '% completado',
+    progress: ' % completado',
     graduation: 'Finalización prevista en',
     retry: 'Reintentar',
   },
@@ -57,32 +59,6 @@ export const translations = {
     graduation: 'Expected graduation in',
     retry: 'Retry',
   },
-} as const;
+} as const satisfies Record<LanguageCode, Record<string, string>>;
 
-export type LanguageCode = keyof typeof translations;
 export type Copy = (typeof translations)[LanguageCode];
-
-export function isLanguageCode(code: string): code is LanguageCode {
-  return Object.prototype.hasOwnProperty.call(translations, code);
-}
-
-export function formatMonth(value: string | null, language: LanguageCode) {
-  if (!value) return '';
-  const date = new Date(value);
-  if (!Number.isFinite(date.getTime())) return value;
-  return date
-    .toLocaleDateString(language === 'ESP' ? 'es-AR' : 'en-US', {
-      month: 'short',
-      year: 'numeric',
-      timeZone: 'UTC',
-    })
-    .replace('.', '')
-    .replace(' de ', ' ');
-}
-
-export function period(start: string | null, end: string | null, language: LanguageCode) {
-  if (!start && !end) return '';
-  return [formatMonth(start, language), end ? formatMonth(end, language) : translations[language].present]
-    .filter(Boolean)
-    .join(' — ');
-}

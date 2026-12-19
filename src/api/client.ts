@@ -1,4 +1,4 @@
-import type { LanguageCode } from '../i18n';
+import type { LanguageCode } from '../i18n/languages';
 import { languages, portfolio } from './contract';
 
 const base = import.meta.env.VITE_API_BASE_URL;

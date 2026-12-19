@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { isLanguageCode } from '../i18n';
+import { isLanguageCode } from '../i18n/languages';
 
 const text = z.string().trim().min(1);
 const httpUrl = z.url({ protocol: /^https?$/ });

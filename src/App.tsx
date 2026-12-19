@@ -4,7 +4,7 @@ import { Navigation } from './components/Navigation';
 import { Intro, Contact } from './components/Profile';
 import { StudiesTimeline } from './components/StudiesTimeline';
 import { TechnologyMatrix } from './components/TechnologyMatrix';
-import { translations } from './i18n';
+import { translations } from './i18n/messages';
 import { usePortfolio } from './usePortfolio';
 
 export function App() {

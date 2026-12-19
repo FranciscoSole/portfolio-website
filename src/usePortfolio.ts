@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { getLanguages, getPortfolio } from './api/client';
-import { isLanguageCode, type LanguageCode } from './i18n';
+import { defaultLanguage, isLanguageCode, languageSettings, type LanguageCode } from './i18n/languages';
 
 const preference = 'portfolio-language';
 
@@ -12,7 +12,7 @@ function preferredLanguage(): LanguageCode {
   } catch {
     // Storage is optional in private browsing.
   }
-  return 'ESP';
+  return defaultLanguage;
 }
 
 export function usePortfolio() {
@@ -30,7 +30,7 @@ export function usePortfolio() {
   });
 
   useEffect(() => {
-    document.documentElement.lang = language === 'ESP' ? 'es' : 'en';
+    document.documentElement.lang = languageSettings[language].html;
     document.title = portfolio.data?.profile
       ? `${portfolio.data.profile.name} — ${portfolio.data.profile.role}`
       : 'Portfolio';

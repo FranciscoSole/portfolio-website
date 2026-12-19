@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ComponentProps } from 'react';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { LanguageSelector } from './LanguageSelector';
-import { translations } from '../i18n';
+import { translations } from '../i18n/messages';
 
 export function Navigation({
   sections,

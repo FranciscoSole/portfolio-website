@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowUp, ArrowUpRight, Check, Copy as CopyIcon, Download, Github, Linkedin, MapPin } from 'lucide-react';
 import type { Profile, Layer } from '../api/contract';
-import type { Copy } from '../i18n';
+import type { Copy } from '../i18n/messages';
 import { ServerDiagram } from './ServerDiagram';
 
 function Clock({ timeZone }: { timeZone: string }) {

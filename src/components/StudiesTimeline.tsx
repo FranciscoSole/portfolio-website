@@ -1,11 +1,13 @@
 import type { Study } from '../api/contract';
-import { period, translations, type LanguageCode } from '../i18n';
+import { period } from '../i18n/dates';
+import type { LanguageCode } from '../i18n/languages';
+import { translations } from '../i18n/messages';
 
 function progressLabel(study: Study, language: LanguageCode) {
   if (study.endDate) return '';
   const copy = translations[language];
   return [
-    study.progress != null && `${study.progress}${language === 'ESP' ? ' ' : ''}${copy.progress}`,
+    study.progress != null && `${study.progress}${copy.progress}`,
     study.expectedEndYear && `${copy.graduation} ${study.expectedEndYear}`,
   ]
     .filter(Boolean)

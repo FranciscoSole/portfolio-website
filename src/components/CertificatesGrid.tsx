@@ -1,6 +1,8 @@
 import { ArrowUpRight, ChevronDown } from 'lucide-react';
 import type { Certification } from '../api/contract';
-import { formatMonth, translations, type LanguageCode } from '../i18n';
+import { formatMonth } from '../i18n/dates';
+import type { LanguageCode } from '../i18n/languages';
+import { translations } from '../i18n/messages';
 
 const VISIBLE_COUNT = 3;
 

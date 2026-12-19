@@ -1,7 +1,7 @@
 import { describe, expect, it, vi, afterEach } from 'vitest';
 import { languages, portfolio } from '../src/api/contract';
 import { getPortfolio } from '../src/api/client';
-import { period } from '../src/i18n';
+import { period } from '../src/i18n/dates';
 
 const profile = { name: 'Example', role: 'Engineer', intro: 'Example' };
 const empty = { profile, jobs: [], studies: [], certifications: [], technologies: [], layers: [] };
