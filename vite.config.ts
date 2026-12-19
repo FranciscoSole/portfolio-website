@@ -7,6 +7,7 @@ const rootDir = fileURLToPath(new URL('.', import.meta.url));
 
 export default defineConfig({
   plugins: [react()],
+  server: { proxy: { '/api': 'http://localhost:3000' } },
   resolve: {
     alias: {
       '@': resolve(rootDir, 'src'),
