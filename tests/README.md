@@ -4,9 +4,13 @@ Ejecutá `npm test` desde la raíz. Vitest ejecuta los casos sin depender de una
 
 - `contract.test.ts` prueba la validación de idiomas, perfil, fechas, enlaces, tecnologías y destacados. Simula las respuestas HTTP para comprobar el idioma solicitado, la cancelación y los errores.
 - `language.test.ts` verifica la selección de idioma, la separación de caché, las fechas y el almacenamiento bloqueado.
-- `profile.test.tsx` comprueba las vías de contacto opcionales y el reloj sin zona horaria válida.
-- `diagram.test.tsx` comprueba el dibujo estático y la asociación entre botones y detalle.
-- `page.test.tsx` compara las secciones visibles con la navegación y su numeración.
+- `profile.test.tsx` comprueba las vías de contacto opcionales, su distribución entre presentación y pie y el reloj sin zona horaria válida.
+- `diagram.test.tsx` comprueba el dibujo estático, el nivel resaltado y la asociación entre botones y detalle.
+- `preferences.test.tsx` verifica las etiquetas accesibles y el tema inicial.
+- `education.test.tsx` cubre el avance de los estudios y el límite de credenciales visibles.
+- `page.test.tsx` compara las secciones visibles con la navegación y su numeración. Verifica el estado de carga accesible y el reintento ante errores.
 - `jobs.test.tsx` renderiza la experiencia con datos ficticios. Verifica qué aparece en el resumen, el orden de las categorías, la ausencia de duplicados y cuándo corresponde ofrecer el detalle.
 
 Para ejecutar solo los casos de experiencia usá `npm test -- tests/jobs.test.tsx`. El renderizado estático no ejercita eventos del navegador. Verificá también que tocar una fecha, un texto o el control de la fila cambie su estado y que Enter y Espacio funcionen con foco en el botón.
+
+En el navegador, probá cambiar de idioma con un puesto y las certificaciones abiertos, incluso con red lenta. Comprobá que mantengan su estado y el lugar de lectura. Alterná el tema del sistema y los modos manuales, recargá la página y verificá que Escape devuelva el foco sin desplazar el contenido.
