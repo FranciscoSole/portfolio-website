@@ -1,4 +1,4 @@
-import { useCallback, useId, useRef, useState, type PointerEvent } from 'react';
+import { useCallback, useEffect, useId, useRef, useState, type PointerEvent } from 'react';
 import type { Layer } from '../../models/profile';
 import { useDismiss } from '../../hooks/useDismiss';
 import { CircuitBoard, DrawingTools, LayerGuides } from './ServerArtwork';
@@ -10,12 +10,17 @@ const levels = [2, 1, 0] as const;
 export function ServerDiagram({ layers, label }: { layers: readonly Layer[]; label: string }) {
   const visible = layers.length === levels.length ? layers : [];
   const panelId = useId();
+  const panel = useRef<HTMLDivElement>(null);
   const buttons = useRef<Array<HTMLButtonElement | null>>([]);
   const [hovered, setHovered] = useState<number | null>(null);
   const [selected, setSelected] = useState<number | null>(null);
   const close = useCallback(() => setSelected(null), []);
   const diagram = useDismiss<HTMLElement>(selected !== null, close);
   const detail = selected === null ? undefined : visible[selected];
+
+  useEffect(() => {
+    if (detail) panel.current?.scrollIntoView({ block: 'nearest' });
+  }, [detail]);
 
   function layerEvents(index: number) {
     if (!visible.length) return {};
@@ -65,7 +70,7 @@ export function ServerDiagram({ layers, label }: { layers: readonly Layer[]; lab
           </div>
         ))}
       </div>
-      <div id={panelId} className={`layer-detail detail-${selected}`} aria-live="polite">
+      <div ref={panel} id={panelId} className={`layer-detail detail-${selected}`} aria-live="polite">
         {detail && (
           <>
             <strong>{detail.title}</strong>
