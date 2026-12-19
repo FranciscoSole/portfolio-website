@@ -199,25 +199,74 @@
 
 @media (max-width: 670px) {
   .job {
-    padding: 0 0 34px 22px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'role'
+      'period'
+      'info'
+      'work'
+      'toggle';
+    padding: 0;
   }
-  .job h3 {
-    font-size: 20px;
+  .job:not(:last-child) {
+    border-bottom: 1px solid var(--edge);
+    padding-bottom: 24px;
+    margin-bottom: 32px;
   }
+  .job:not(:last-child)::before,
   .job h3 span {
     display: none;
   }
+  .job h3 {
+    font-size: 22px;
+    line-height: 1.25;
+  }
   .job h3 strong {
     display: block;
-    font-size: 17px;
+    font-size: 18px;
     margin-top: 4px;
   }
-  .job .dot {
-    width: 10px;
-    height: 10px;
-    top: 8px;
+  .job .when {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 0;
+    margin-top: 15px;
   }
-  .job:not(:last-child)::before {
-    left: 4.5px;
+  .job .dot {
+    position: static;
+    width: 9px;
+    height: 9px;
+    margin-left: 3px;
+  }
+  .job-info {
+    margin: 7px 0 0;
+    gap: 6px 16px;
+    font-size: 14px;
+  }
+  .job-info span {
+    gap: 7px;
+  }
+  .work > .tasks {
+    margin-top: 20px;
+  }
+  .work h4 {
+    margin: 26px 0 12px;
+  }
+  .tasks {
+    font-size: 17px;
+    padding-left: 18px;
+    line-height: 1.55;
+  }
+  .tasks li + li {
+    margin-top: 14px;
+  }
+  .job-toggle {
+    justify-self: start;
+    flex-direction: row-reverse;
+    gap: 9px;
+    font-size: 14px;
+    min-height: 44px;
+    margin-top: 12px;
   }
 }
