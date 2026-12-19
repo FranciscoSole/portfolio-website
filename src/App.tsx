@@ -1,7 +1,9 @@
 import { CertificatesGrid } from './components/CertificatesGrid';
 import { ExpandableJobTimeline } from './components/ExpandableJobTimeline';
 import { Navigation } from './components/Navigation';
-import { Intro, Contact } from './components/Profile';
+import { Contact } from './components/profile/Contact';
+import { Intro } from './components/profile/Intro';
+import { contactFor } from './components/profile/links';
 import { StudiesTimeline } from './components/StudiesTimeline';
 import { TechnologyMatrix } from './components/TechnologyMatrix';
 import { translations } from './i18n/messages';
@@ -13,7 +15,7 @@ export function App() {
   const copy = translations[language];
   const profile = data?.profile;
   useDocumentMetadata(language, profile);
-  const hasContact = Boolean(profile?.email || profile?.githubUrl || profile?.linkedinUrl);
+  const contact = profile ? contactFor(profile) : null;
 
   const chapters = data
     ? [
@@ -56,10 +58,10 @@ export function App() {
         setLanguage={setLanguage}
         sections={links}
         name={profile?.name ?? 'Portfolio'}
-        hasContact={hasContact}
+        hasContact={Boolean(contact)}
       />
       <main id="content" tabIndex={-1} aria-busy={!data && !error}>
-        {data && profile && <Intro profile={profile} copy={copy} layers={data.layers} />}
+        {data && profile && <Intro profile={profile} copy={copy} layers={data.layers} links={contact?.links} />}
         {chapters.map(({ id, title, body }, index) => (
           <section key={id} className="chapter" id={id} aria-labelledby={id + '-title'}>
             <div className="wrap">
@@ -86,7 +88,7 @@ export function App() {
           )
         )}
       </main>
-      {profile && hasContact && <Contact profile={profile} copy={copy} />}
+      {profile && contact && <Contact name={profile.name} contact={contact} copy={copy} />}
     </>
   );
 }
