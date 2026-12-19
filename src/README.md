@@ -2,7 +2,7 @@
 
 `main.tsx` monta React e inicializa TanStack Query. Cada respuesta se considera reciente durante un minuto. Una solicitud fallida se reintenta una vez.
 
-`usePortfolio.ts` consulta los idiomas activos y después solicita el perfil del idioma seleccionado. La elección se guarda en el navegador cuando está disponible. Las respuestas se guardan en caché por idioma. El mismo hook actualiza el idioma, el título y la descripción del documento.
+Los [hooks](hooks/README.md) coordinan el perfil y los metadatos del documento. La [capa de datos](api/README.md) valida las respuestas y mantiene la caché separada por idioma.
 
 `App.tsx` arma la navegación y las secciones según los datos disponibles. También presenta los estados de carga y error con la opción de reintentar.
 

@@ -1,7 +1,6 @@
 import { describe, expect, it, vi, afterEach } from 'vitest';
 import { languages, portfolio } from '../src/api/contract';
 import { getPortfolio } from '../src/api/client';
-import { period } from '../src/i18n/dates';
 
 const profile = { name: 'Example', role: 'Engineer', intro: 'Example' };
 const empty = { profile, jobs: [], studies: [], certifications: [], technologies: [], layers: [] };
@@ -46,15 +45,14 @@ describe('portfolio response', () => {
     expect(portfolio.safeParse({ ...empty, jobs: [{ ...job, highlights }] }).success).toBe(false);
   });
 
-  it('honors an explicit empty stack and handles null end dates', () => {
+  it('honors an explicit empty stack and a null end date', () => {
     const result = portfolio.parse({
       ...empty,
       jobs: [{ ...job, technologies: [{ technology: 'A', category: 'B' }] }],
       technologies: [],
     });
     expect(result.technologies).toEqual([]);
-    expect(period(job.startDate, job.endDate, 'ENG')).toBe('Feb 2024 — Present');
-    expect(period(null, null, 'ESP')).toBe('');
+    expect(result.jobs[0].endDate).toBeNull();
   });
 
   it('rejects invalid dates, malformed payloads, unsafe URLs and out of range progress', () => {

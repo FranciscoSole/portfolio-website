@@ -1,6 +1,8 @@
 # Acceso a la API
 
-`client.ts` construye las URL con el origen configurado o el de la página. `getLanguages` consulta los idiomas activos y `getPortfolio` agrega el código elegido como parámetro `lang`. Ambas funciones aceptan una señal de cancelación, limitan cada solicitud a doce segundos y propagan los errores HTTP.
+- [http.ts](http.ts) construye las URL, combina la cancelación con un límite de doce segundos y entrega el JSON sin asumir su forma.
+- [client.ts](client.ts) elige las rutas de idiomas y portfolio, envía el código en `lang` y valida cada respuesta.
+- [queries.ts](queries.ts) asigna una clave de caché a los idiomas y otra a cada versión del portfolio. TanStack Query entrega la señal de cancelación al cliente.
 
 `contract.ts` valida el JSON con Zod y deriva los tipos de TypeScript. La lista de idiomas conserva los códigos que la interfaz sabe presentar. El perfil incluye un catálogo propio de tecnologías. Cada empleo tiene sus puntos y tecnologías. El dibujo queda estático si faltan datos de alguna de las tres capas.
 

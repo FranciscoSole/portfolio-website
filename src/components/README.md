@@ -1,6 +1,6 @@
 # Componentes
 
-Los componentes reciben datos validados y textos de interfaz. Las consultas se resuelven en [usePortfolio.ts](../usePortfolio.ts).
+Los componentes reciben datos validados y textos de interfaz. Las consultas se resuelven en [usePortfolio.ts](../hooks/usePortfolio.ts).
 
 | Archivo | Responsabilidad |
 | --- | --- |

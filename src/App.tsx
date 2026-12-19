@@ -5,12 +5,14 @@ import { Intro, Contact } from './components/Profile';
 import { StudiesTimeline } from './components/StudiesTimeline';
 import { TechnologyMatrix } from './components/TechnologyMatrix';
 import { translations } from './i18n/messages';
-import { usePortfolio } from './usePortfolio';
+import { useDocumentMetadata } from './hooks/useDocumentMetadata';
+import { usePortfolio } from './hooks/usePortfolio';
 
 export function App() {
   const { language, languages, setLanguage, data, error, retry } = usePortfolio();
   const copy = translations[language];
   const profile = data?.profile;
+  useDocumentMetadata(language, profile);
   const hasContact = Boolean(profile?.email || profile?.githubUrl || profile?.linkedinUrl);
 
   const chapters = data
