@@ -8,12 +8,13 @@ import { useActiveSection, type SectionLink } from './useActiveSection';
 interface NavigationProps {
   sections: readonly SectionLink[];
   hasContact: boolean;
+  loading: boolean;
   name: string;
   copy: Copy;
   languageSelector: ReactNode;
 }
 
-export function Navigation({ sections, hasContact, name, copy, languageSelector }: NavigationProps) {
+export function Navigation({ sections, hasContact, loading, name, copy, languageSelector }: NavigationProps) {
   const [open, setOpen] = useState(false);
   const menu = useRef<HTMLButtonElement>(null);
   const close = useCallback(() => setOpen(false), []);
@@ -21,7 +22,7 @@ export function Navigation({ sections, hasContact, name, copy, languageSelector 
   const active = useActiveSection(header.ref, sections, hasContact);
 
   return (
-    <header className="masthead" {...header}>
+    <header className="masthead" data-loading={loading || undefined} {...header}>
       <div className="wrap bar">
         <a
           href={sections[0] ? '#' + sections[0].id : '#content'}
@@ -30,6 +31,7 @@ export function Navigation({ sections, hasContact, name, copy, languageSelector 
         >
           <img width="58" height="32" src="/fs.svg" alt="" />
         </a>
+        {loading && <span className="mobile-menu" aria-hidden />}
         {sections.length > 0 && (
           <button
             ref={menu}

@@ -5,6 +5,7 @@
 @import '../components/profile/contact.css';
 @import '../components/diagram/diagram.css';
 @import '../components/page/page.css';
+@import '../components/page/skeleton.css';
 @import '../components/experience/experience.css';
 @import '../components/technologies/technologies.css';
 @import '../components/education/education.css';

@@ -9,7 +9,7 @@ La paleta de [base.css](base.css) usa `light-dark()` con `color-scheme: light da
 | Navegación | [Barra, tema e idioma](../components/navigation/navigation.css) |
 | Perfil | [Presentación y enlaces](../components/profile/profile.css) y [pie de contacto](../components/profile/contact.css) |
 | Diagrama | [Superficies, etiquetas y detalle](../components/diagram/diagram.css) |
-| Página | [Secciones, carga y errores](../components/page/page.css) |
+| Página | [Secciones y errores](../components/page/page.css) y [vista de carga](../components/page/skeleton.css) |
 | Experiencia | [Línea de tiempo y área de expansión](../components/experience/experience.css) |
 | Tecnologías | [Catálogo y etiquetas compartidas](../components/technologies/technologies.css) |
 | Formación | [Estudios y certificados](../components/education/education.css) |

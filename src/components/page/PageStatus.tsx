@@ -1,4 +1,5 @@
 import type { Copy } from '../../i18n/messages';
+import { PortfolioSkeleton } from './PortfolioSkeleton';
 
 interface PageStatusProps {
   loading: boolean;
@@ -20,8 +21,9 @@ export function PageStatus({ loading, error, retry, copy }: PageStatusProps) {
   }
   if (!loading) return null;
   return (
-    <p className="page-state" role="status">
-      {copy.loading}
-    </p>
+    <>
+      <span className="sr-only" role="status">{copy.loading}</span>
+      <PortfolioSkeleton />
+    </>
   );
 }

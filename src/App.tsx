@@ -30,6 +30,7 @@ export function App() {
         }
         sections={links}
         name={data?.profile.name ?? 'Portfolio'}
+        loading={loading}
         hasContact={Boolean(contact)}
       />
       <main id="content" tabIndex={-1} aria-busy={loading || switchingLanguage}>

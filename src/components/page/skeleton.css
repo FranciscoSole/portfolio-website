@@ -1,0 +1,67 @@
+.placeholder,
+.summary.placeholder-lines::before {
+  display: block;
+  border-radius: 6px;
+  height: 0.78em;
+  background: var(--line);
+  animation: breathe 1.3s ease-in-out infinite alternate;
+}
+@keyframes breathe {
+  from { opacity: 0.5; }
+  to { opacity: 1; }
+}
+.eyebrow .placeholder {
+  width: 13em;
+  margin-block: 0.31em;
+}
+.placeholder-name {
+  width: min(91%, 550px);
+  height: clamp(44px, 5.2vw, 74px);
+  margin-block: 24px 32px;
+  border-radius: 10px;
+}
+.placeholder-lines {
+  display: grid;
+  gap: 0.76em;
+  padding-block: 0.38em;
+}
+.placeholder-lines .placeholder:last-child {
+  width: 63%;
+}
+.location .placeholder {
+  width: 20em;
+  margin-block: 0.31em;
+}
+.portfolio-skeleton .hero-actions {
+  justify-content: flex-start;
+  gap: 24px;
+  height: 44px;
+}
+.hero-actions .placeholder {
+  width: 76px;
+}
+.portfolio-skeleton .diagram {
+  opacity: 0.36;
+  filter: saturate(0.55);
+}
+.chapter-title .placeholder {
+  width: min(58%, 265px);
+  height: 0.8em;
+  font: inherit;
+  margin-block: 0.22em;
+}
+.portfolio-skeleton .chapter .placeholder-lines {
+  width: min(100%, 700px);
+}
+@media (max-width: 780px) {
+  .placeholder-name {
+    width: 83%;
+    height: clamp(34px, 9.2vw, 55px);
+    margin-block: 20px 24px;
+  }
+}
+@media (max-width: 350px) {
+  .summary.placeholder-lines::before {
+    content: '';
+  }
+}

@@ -112,6 +112,16 @@
 .preference-options button:focus-visible {
   outline-offset: -2px;
 }
+.masthead[data-loading] .preferences {
+  min-width: 119px;
+}
+.masthead[data-loading] .bar-actions::after {
+  content: '';
+  width: 120px;
+  height: 42px;
+  background: var(--line);
+  border-radius: 9px;
+}
 .mobile-menu {
   display: none;
 }
@@ -170,6 +180,13 @@
 }
 
 @media (max-width: 540px) {
+  .masthead[data-loading] .preferences {
+    min-width: 105px;
+  }
+  .masthead[data-loading] .bar-actions::after {
+    width: 103px;
+    height: 37px;
+  }
   .bar-actions {
     gap: 8px;
   }
@@ -190,6 +207,9 @@
 }
 
 @media (max-width: 375px) {
+  .masthead[data-loading] .preferences {
+    min-width: 87px;
+  }
   .bar img {
     width: 40px;
   }
