@@ -154,7 +154,8 @@ export function CircuitBoard() {
   );
 }
 
-export function Board({ top }: { top: boolean }) {
+export function Board({ top, highlighted }: { top: boolean; highlighted: boolean }) {
+  const trace = highlighted ? '#acd0ff' : '#92a9d2';
   return (
     <g transform={plane}>
       <rect
@@ -164,7 +165,7 @@ export function Board({ top }: { top: boolean }) {
         height="170"
         rx="5"
         fill="none"
-        stroke={top ? '#91c6ff' : '#9cb1cd'}
+        stroke={highlighted ? '#91c6ff' : '#728fbc'}
         strokeWidth=".9"
       />
       {[
@@ -176,8 +177,8 @@ export function Board({ top }: { top: boolean }) {
         <g
           key={x + '-' + y}
           transform={`translate(${x} ${y})`}
-          fill={top ? '#1b51e7' : '#f8faff'}
-          stroke={top ? '#afdcff' : '#839abd'}
+          fill={highlighted ? '#1b51e7' : '#f8faff'}
+          stroke={highlighted ? '#afdcff' : '#839abd'}
         >
           <circle r="3.3" />
           <path d="M-1.6 0h3.2" />
@@ -185,7 +186,7 @@ export function Board({ top }: { top: boolean }) {
       ))}
       {top ? (
         <>
-          <g fill="none" stroke="#acd0ff" strokeWidth=".85" opacity=".8">
+          <g fill="none" stroke={trace} strokeWidth=".85" opacity=".8">
             <path d="M6 34h18l10 -10h37l6 -6h46M6 40h20l10 -10h37l6 -6h20M174 133h-21l-15 15h-33l-13 13H50M174 140h-17l-14 14h-31l-13 13" />
             <circle cx="123" cy="18" r="2.2" />
             <circle cx="99" cy="24" r="2.2" />
@@ -196,37 +197,37 @@ export function Board({ top }: { top: boolean }) {
             <path
               key={i}
               d={`M${14 + i * 3.8} 152l10 -10 M${118 + i * 3.8} 38l10 -10`}
-              stroke="#a3ceff"
+              stroke={trace}
               strokeWidth="1.6"
             />
           ))}
           <path
             d="m55 65 25 25-25 25m35 -1h37"
             fill="none"
-            stroke="#043be4"
+            stroke={highlighted ? '#043be4' : '#cbd8f1'}
             strokeWidth="11"
             transform="translate(1 3)"
           />
           <path
             d="m55 65 25 25-25 25m35 -1h37"
             fill="none"
-            stroke="white"
+            stroke={highlighted ? 'white' : '#728fbc'}
             strokeWidth="11"
             strokeLinejoin="round"
           />
         </>
       ) : (
         <>
-          <g stroke="#92a9d2" fill="none" strokeWidth="1">
+          <g stroke={trace} fill="none" strokeWidth="1">
             {row(6).map((i) => (
               <path key={i} d={`M${22 + i * 5} 5v86l14 14v60M${156 - i * 4} 10v82l-16 16v58`} />
             ))}
           </g>
           {row(4).map((i) => (
             <g key={i} transform={`translate(${27 + i * 34} 130)`}>
-              <rect width="24" height="31" rx="2" stroke="#829abe" fill="#ebf1ff" />
+              <rect width="24" height="31" rx="2" stroke={trace} fill={highlighted ? '#174be1' : '#ebf1ff'} />
               {row(5).map((k) => (
-                <path key={k} d={`M4 ${4 + k * 4}h16`} stroke="#8ea8d1" />
+                <path key={k} d={`M4 ${4 + k * 4}h16`} stroke={trace} />
               ))}
             </g>
           ))}
@@ -237,10 +238,10 @@ export function Board({ top }: { top: boolean }) {
   );
 }
 
-export function Front({ level }: { level: number }) {
-  const top = level === 0;
-  const ink = top ? '#a0cbff' : '#7087ab';
-  const dark = top ? '#062dab' : '#607caa';
+export function Front({ level, highlighted }: { level: number; highlighted: boolean }) {
+  const ink = highlighted ? '#a0cbff' : '#7087ab';
+  const dark = highlighted ? '#062dab' : '#607caa';
+  const light = highlighted ? '#fff' : 'var(--blue)';
   return (
     <g transform="matrix(1 .52 0 1 -180 0)">
       <g stroke={ink} fill="none">
@@ -248,17 +249,17 @@ export function Front({ level }: { level: number }) {
         <path d="M21 20v-6m5 6v-6m5 6v-6" strokeWidth="2.5" strokeLinecap="round" />
         <circle cx="62" cy="17" r="5" />
       </g>
-      <circle cx="62" cy="17" r="2.7" className="led" fill={top ? '#fff' : '#2359ff'} />
+      <circle cx="62" cy="17" r="2.7" className="led" fill={light} />
       {level === 2
         ? row(3).map((i) => (
             <g key={i} transform={`translate(${83 + i * 29} 8)`}>
-              <rect width="24" height="18" rx="2" stroke={ink} fill="#c4d2eb" />
-              <rect x="3" y="3" width="18" height="10" rx="1" fill="#57709e" />
-              <path d="M4 15h4m1 0h4" stroke="#194ffe" strokeWidth="1.5" />
+              <rect width="24" height="18" rx="2" stroke={ink} fill={highlighted ? '#386cff' : '#c4d2eb'} />
+              <rect x="3" y="3" width="18" height="10" rx="1" fill={dark} />
+              <path d="M4 15h4m1 0h4" stroke={light} strokeWidth="1.5" />
             </g>
           ))
         : row(17).map((i) => <rect key={i} x={88 + i * 4.7} y="9" width="2.6" height="16" rx="1.3" fill={dark} />)}
-      <path d="M42 17h9" stroke={top ? 'white' : '#2359ff'} strokeWidth="2" />
+      <path d="M42 17h9" stroke={light} strokeWidth="2" />
     </g>
   );
 }

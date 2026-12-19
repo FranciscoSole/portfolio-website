@@ -1,6 +1,7 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { expect, it } from 'vitest';
 import { ServerDiagram } from '../src/components/diagram/ServerDiagram';
+import { ServerLayer } from '../src/components/diagram/ServerLayer';
 
 const layer = { label: 'Service', title: 'Example', description: 'Example' };
 
@@ -19,4 +20,16 @@ it('associates each layer button with the same accessible detail panel', () => {
   expect(controls).toHaveLength(3);
   expect(new Set(controls).size).toBe(1);
   expect(html).toContain(`id="${controls[0]}" class="layer-detail`);
+});
+
+it.each([null, 0, 1, 2])('colors only the active layer for selection %s', (selectedLevel) => {
+  for (const level of [0, 1, 2]) {
+    const html = renderToStaticMarkup(
+      <ServerLayer level={level} selectedLevel={selectedLevel} hovered={false} />,
+    );
+    const highlighted = level === (selectedLevel ?? 0);
+    expect(html.includes('fill="url(#cobalt)"')).toBe(highlighted);
+    expect(html.includes('fill="url(#glass)"')).toBe(highlighted);
+    expect(html.includes('class="server selected"')).toBe(level === selectedLevel);
+  }
 });

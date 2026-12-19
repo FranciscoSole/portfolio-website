@@ -41,7 +41,7 @@ export function ServerDiagram({ layers, label }: { layers: readonly Layer[]; lab
             <ServerLayer
               key={level}
               level={level}
-              selected={Boolean(detail) && selected === level}
+              selectedLevel={detail ? selected : null}
               hovered={hovered === level}
               {...layerEvents(level)}
             />
