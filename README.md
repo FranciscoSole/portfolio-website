@@ -25,6 +25,8 @@ Interfaz bilingüe para presentar experiencia en ingeniería backend. Permite ex
 
 `index.html` contiene el punto de montaje y los metadatos iniciales. `package.json` define dependencias y comandos. `tsconfig.json` configura el chequeo estricto de tipos y `vite.config.ts` habilita React y el proxy local. `.gitignore` excluye los archivos locales, los PDF y la compilación.
 
+Durante la compilación, `zodCommentFix` en `vite.config.ts` corrige en memoria dos comentarios explicativos de Zod 4.6.7 que Rollup confunde con anotaciones de optimización. Al actualizar Zod, verificá si el paquete ya incluye la corrección del PR 6729. En ese caso, quitá el complemento y ejecutá `npm run build` para confirmar que los avisos no reaparecen.
+
 ## Verificación y publicación
 
 Ejecutá `npm test` y `npm run build`. El segundo comando valida los tipos y genera `dist/`. Para servir la interfaz desde Express, dejá vacío el origen de la API y configurá `PUBLIC_DIR` del backend con la ruta a `dist/`, o copiá su contenido al directorio público del servidor. Si los servicios se publican por separado, configurá el origen de la API antes de compilar.
