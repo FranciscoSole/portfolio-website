@@ -1,7 +1,7 @@
 import { Download, MapPin } from 'lucide-react';
 import type { Layer, Profile } from '../../api/contract';
 import type { Copy } from '../../i18n/messages';
-import { ServerDiagram } from '../ServerDiagram';
+import { ServerDiagram } from '../diagram/ServerDiagram';
 import { Clock } from './Clock';
 import { SocialLinks } from './SocialLinks';
 import type { SocialLink } from './links';

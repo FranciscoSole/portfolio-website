@@ -1,0 +1,5 @@
+# Diagrama interactivo
+
+[ServerDiagram.tsx](ServerDiagram.tsx) mantiene la selección y el foco. Cada nivel y su etiqueta usan los mismos eventos. El botón de la etiqueta es el único control de teclado de ese nivel. Si el número de capas difiere del dibujo, se presenta una ilustración estática.
+
+[ServerLayer.tsx](ServerLayer.tsx) dibuja un nivel y su área sensible fija. [ServerArtwork.tsx](ServerArtwork.tsx) contiene las definiciones SVG, el circuito, las superficies y las guías de las etiquetas. Si cambia la geometría, revisá también las posiciones de los controles y del detalle en los [estilos](../../styles/README.md).

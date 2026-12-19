@@ -262,3 +262,16 @@ export function Front({ level }: { level: number }) {
     </g>
   );
 }
+
+export function LayerGuides() {
+  return (
+    <g pointerEvents="none" fill="none" stroke="#396ffc" strokeWidth="1.2">
+      <path d="M435 118l46 -46h52M209 293l-68 -68H95M452 386l31 31h50" />
+      <g fill="#245bff" stroke="white" strokeWidth="1.6">
+        <circle cx="435" cy="118" r="4.8" />
+        <circle cx="209" cy="293" r="4.8" />
+        <circle cx="452" cy="386" r="4.8" />
+      </g>
+    </g>
+  );
+}

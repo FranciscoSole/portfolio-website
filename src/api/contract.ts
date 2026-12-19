@@ -69,8 +69,7 @@ const certificate = z.object({
 
 export const portfolio = z.object({
   profile,
-  // Only attach interactions to a complete set of diagram layers.
-  layers: z.array(layer).length(3).catch([]),
+  layers: z.array(layer).catch([]),
   jobs: z.array(employment),
   studies: z.array(study),
   certifications: z.array(certificate),
