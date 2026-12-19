@@ -1,12 +1,12 @@
 import { CertificatesGrid } from './components/CertificatesGrid';
-import { ExpandableJobTimeline } from './components/ExpandableJobTimeline';
+import { JobTimeline } from './components/experience/JobTimeline';
 import { LanguageSelector } from './components/navigation/LanguageSelector';
 import { Navigation } from './components/navigation/Navigation';
 import { Contact } from './components/profile/Contact';
 import { Intro } from './components/profile/Intro';
 import { contactFor } from './components/profile/links';
 import { StudiesTimeline } from './components/StudiesTimeline';
-import { TechnologyMatrix } from './components/TechnologyMatrix';
+import { TechnologyMatrix } from './components/technologies/TechnologyMatrix';
 import { translations } from './i18n/messages';
 import { useDocumentMetadata } from './hooks/useDocumentMetadata';
 import { usePortfolio } from './hooks/usePortfolio';
@@ -24,7 +24,7 @@ export function App() {
           id: 'experience',
           title: copy.experience,
           count: data.jobs.length,
-          body: <ExpandableJobTimeline jobs={data.jobs} language={language} />,
+          body: <JobTimeline jobs={data.jobs} language={language} />,
         },
         {
           id: 'stack',

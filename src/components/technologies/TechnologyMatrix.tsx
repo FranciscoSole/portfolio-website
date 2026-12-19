@@ -1,17 +1,6 @@
-import type { Technology } from '../api/contract';
-import { groupBy } from '../groupBy';
-
-export function TechnologyTags({ items }: { items: readonly Technology[] }) {
-  if (!items.length) return null;
-  const names = new Set(items.map((item) => item.technology));
-  return (
-    <ul className="tags">
-      {[...names].map((name) => (
-        <li key={name}>{name}</li>
-      ))}
-    </ul>
-  );
-}
+import type { Technology } from '../../api/contract';
+import { groupBy } from '../../groupBy';
+import { TechnologyTags } from './TechnologyTags';
 
 export function TechnologyMatrix({ technologies }: { technologies: readonly Technology[] }) {
   const groups = groupBy(technologies, (item) => item.category);

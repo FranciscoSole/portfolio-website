@@ -1,54 +1,19 @@
 import { useId, useState } from 'react';
 import { Building2, MapPin, Minus, Plus } from 'lucide-react';
-import type { Job } from '../api/contract';
-import { groupBy } from '../groupBy';
-import { period } from '../i18n/dates';
-import type { LanguageCode } from '../i18n/languages';
-import { translations } from '../i18n/messages';
-import { TechnologyTags } from './TechnologyMatrix';
-
-function Highlights({ items }: { items: Job['highlights'] }) {
-  if (!items.length) return null;
-  return (
-    <ul className="tasks">
-      {items.map(({ id, itemInformation }) => (
-        <li key={id}>{itemInformation}</li>
-      ))}
-    </ul>
-  );
-}
+import type { Job } from '../../api/contract';
+import { period } from '../../i18n/dates';
+import type { LanguageCode } from '../../i18n/languages';
+import { translations } from '../../i18n/messages';
+import { Highlights, JobDetails } from './JobDetails';
+import { jobSummary } from './highlights';
 
 type JobProps = { job: Job; language: LanguageCode };
-
-export function JobDetails({ job, language }: JobProps) {
-  const groups = groupBy(job.highlights, (item) => item.categoryId)
-    .map(([key, items]) => ({ key, items, name: items[0].type, order: items[0].categoryOrder }))
-    .sort((a, b) => a.order - b.order);
-
-  return (
-    <>
-      {groups.map(({ key, name, items }) => (
-        <div key={key}>
-          <h4>{name}</h4>
-          <Highlights items={items} />
-        </div>
-      ))}
-      {job.technologies.length > 0 && (
-        <div>
-          <h4>{translations[language].technologies}</h4>
-          <TechnologyTags items={job.technologies} />
-        </div>
-      )}
-    </>
-  );
-}
 
 function JobEntry({ job, language }: JobProps) {
   const [expanded, setExpanded] = useState(false);
   const panelId = useId();
   const copy = translations[language];
-  const featured = job.highlights.filter((item) => item.featured);
-  const hasDetails = featured.length < job.highlights.length || job.technologies.length > 0;
+  const { featured, hasDetails } = jobSummary(job);
   const ToggleIcon = expanded ? Minus : Plus;
 
   return (
@@ -96,7 +61,7 @@ function JobEntry({ job, language }: JobProps) {
   );
 }
 
-export function ExpandableJobTimeline({ jobs, language }: { jobs: readonly Job[]; language: LanguageCode }) {
+export function JobTimeline({ jobs, language }: { jobs: readonly Job[]; language: LanguageCode }) {
   return (
     <div className="jobs">
       {jobs.map((job) => (

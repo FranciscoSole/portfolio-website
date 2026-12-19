@@ -7,9 +7,7 @@ Los componentes reciben datos validados y textos de interfaz. Las consultas se r
 | [navigation](navigation/README.md) | Barra de navegación, sección activa, menú móvil y selector de idioma. |
 | [profile](profile/README.md) | Presenta el perfil, la hora local, los enlaces, la descarga y el contacto. |
 | [diagram](diagram/README.md) | Ilustración del servidor e interacción de cada nivel con su etiqueta. |
-| `ExpandableJobTimeline.tsx` | Muestra los puntos destacados y permite consultar el detalle completo de un empleo. |
-| `TechnologyMatrix.tsx` | Agrupa tecnologías por categoría y reutiliza la lista de etiquetas en cada empleo. |
+| [experience](experience/README.md) | Experiencia, puntos destacados y detalles por categoría. |
+| [technologies](technologies/README.md) | Catálogo y etiquetas compartidas con experiencia. |
 | `StudiesTimeline.tsx` | Muestra estudios, períodos y avance cuando corresponde. |
 | `CertificatesGrid.tsx` | Presenta certificados, enlaces a credenciales y un control para consultar la lista completa. |
-
-El resumen de experiencia conserva el orden de la API y filtra por `featured`. Al expandir se reemplaza por la lista completa agrupada por `categoryId`. El título del grupo sale de `type` y su posición de `categoryOrder`. La fila completa activa el botón de expansión. Al agregar otro control interactivo, revisá que las áreas de clic sigan siendo independientes.
