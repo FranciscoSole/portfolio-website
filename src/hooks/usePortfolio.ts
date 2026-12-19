@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { languagesQuery, portfolioQuery } from '../api/queries';
 import type { LanguageCode } from '../i18n/languages';
 import { preferredLanguage, rememberLanguage, resolveLanguage } from '../i18n/preference';
@@ -9,7 +9,11 @@ export function usePortfolio() {
   const languages = useQuery(languagesQuery);
   const options = languages.data ?? [];
   const language = resolveLanguage(preferred, options);
-  const portfolio = useQuery({ ...portfolioQuery(language), enabled: options.length > 0 });
+  const portfolio = useQuery({
+    ...portfolioQuery(language),
+    enabled: options.length > 0,
+    placeholderData: keepPreviousData,
+  });
 
   function setLanguage(code: LanguageCode) {
     setPreferred(code);
@@ -18,9 +22,10 @@ export function usePortfolio() {
 
   return {
     languages: options,
-    language,
+    language: portfolio.data?.language ?? language,
     setLanguage,
-    data: portfolio.data,
+    data: portfolio.data?.content,
+    switchingLanguage: portfolio.isPlaceholderData,
     error: languages.isError || portfolio.isError,
     retry: languages.isError ? languages.refetch : portfolio.refetch,
   };

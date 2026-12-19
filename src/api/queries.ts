@@ -10,6 +10,6 @@ export const languagesQuery = queryOptions({
 export function portfolioQuery(language: LanguageCode) {
   return queryOptions({
     queryKey: ['portfolio', language],
-    queryFn: ({ signal }) => getPortfolio(language, signal),
+    queryFn: async ({ signal }) => ({ language, content: await getPortfolio(language, signal) }),
   });
 }

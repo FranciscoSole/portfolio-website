@@ -10,7 +10,7 @@ import { usePortfolio } from './hooks/usePortfolio';
 import { translations } from './i18n/messages';
 
 export function App() {
-  const { language, languages, setLanguage, data, error, retry } = usePortfolio();
+  const { language, languages, setLanguage, data, switchingLanguage, error, retry } = usePortfolio();
   useDocumentMetadata(language, data?.profile);
 
   const copy = translations[language];
@@ -32,7 +32,7 @@ export function App() {
         name={data?.profile.name ?? 'Portfolio'}
         hasContact={Boolean(contact)}
       />
-      <main id="content" tabIndex={-1} aria-busy={loading}>
+      <main id="content" tabIndex={-1} aria-busy={loading || switchingLanguage}>
         {data && <Intro profile={data.profile} copy={copy} layers={data.layers} links={socials} />}
         <Chapters chapters={chapters} />
         <PageStatus loading={loading} error={error} retry={retry} copy={copy} />
