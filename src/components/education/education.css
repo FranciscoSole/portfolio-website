@@ -43,7 +43,11 @@
   font: 500 13px/1.6 var(--mono);
   margin-top: 8px;
 }
+.studies .progress span + span::before {
+  content: ' · ';
+}
 .studies h3 {
+  text-wrap: balance;
   font-size: 21px;
   margin-bottom: 4px;
 }
@@ -93,7 +97,17 @@
 
 @media (max-width: 670px) {
   .studies h3 {
-    font-size: 18px;
+    font-size: 19px;
+    line-height: 1.35;
+    margin-bottom: 6px;
+  }
+  .studies .progress {
+    margin-top: 12px;
+    display: grid;
+    gap: 2px;
+  }
+  .studies .progress span + span::before {
+    content: none;
   }
   .certificates {
     margin-top: 40px;
