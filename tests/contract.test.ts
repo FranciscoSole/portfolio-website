@@ -27,6 +27,13 @@ describe('portfolio response', () => {
     expect(languageOptions.safeParse([{ code: 'DEU', language: 'Deutsch' }]).success).toBe(false);
   });
 
+  it('accepts blank contact channels but rejects invalid addresses and social links', () => {
+    const parse = (fields: object) => portfolio.safeParse({ ...empty, profile: { ...profile, ...fields } });
+    expect(parse({ email: '', linkedinUrl: ' ', githubUrl: null }).success).toBe(true);
+    expect(parse({ email: 'invalid' }).success).toBe(false);
+    expect(parse({ linkedinUrl: 'javascript:invalid' }).success).toBe(false);
+  });
+
   it('keeps each highlighted item and its order without depending on text or ids', () => {
     const category = { categoryId: 8, categoryOrder: 1, type: 'Examples' };
     const highlights = [
