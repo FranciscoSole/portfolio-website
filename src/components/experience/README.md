@@ -6,4 +6,4 @@
 
 El resumen de experiencia conserva el orden de la API y filtra por `featured`. Al expandir se reemplaza por la lista completa agrupada por `categoryId`. El título del grupo sale de `type` y su posición de `categoryOrder`.
 
-[experience.css](experience.css) organiza las filas como una línea de tiempo en escritorio. En móvil prioriza cargo y empresa, agrupa fecha y ubicación y deja el control después del texto.
+[experience.css](experience.css) organiza las filas como una línea de tiempo en escritorio. En móvil prioriza cargo y empresa, agrupa fecha y ubicación y deja el control después del texto. Al cerrar una fila larga vuelve a mostrar su encabezado si había quedado fuera de pantalla.

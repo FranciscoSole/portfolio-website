@@ -1,4 +1,4 @@
-import { useId, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import { Building2, MapPin, Minus, Plus } from 'lucide-react';
 import type { Job } from '../../models/experience';
 import { period } from '../../i18n/dates';
@@ -12,9 +12,16 @@ type JobProps = { job: Job; language: LanguageCode };
 function JobEntry({ job, language }: JobProps) {
   const [expanded, setExpanded] = useState(false);
   const panelId = useId();
+  const heading = useRef<HTMLHeadingElement>(null);
   const copy = translations[language];
   const { featured, hasDetails } = jobSummary(job);
   const ToggleIcon = expanded ? Minus : Plus;
+
+  function toggle() {
+    // Keep the job in view when collapsing from the end of a long entry.
+    if (expanded) heading.current?.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+    setExpanded(!expanded);
+  }
 
   return (
     <article className="job">
@@ -38,7 +45,7 @@ function JobEntry({ job, language }: JobProps) {
           )}
         </div>
       )}
-      <h3>
+      <h3 ref={heading}>
         {job.position} <span>·</span> <strong>{job.companyName}</strong>
       </h3>
       {hasDetails && (
@@ -47,7 +54,7 @@ function JobEntry({ job, language }: JobProps) {
           className="job-toggle"
           aria-expanded={expanded}
           aria-controls={panelId}
-          onClick={() => setExpanded((open) => !open)}
+          onClick={toggle}
         >
           {expanded ? copy.collapse : copy.details}
           <span className="sr-only"> · {job.companyName}</span>
