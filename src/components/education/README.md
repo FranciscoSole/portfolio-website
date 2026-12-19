@@ -4,4 +4,4 @@
 
 Cada lista se puede mostrar por separado. Si ambas están vacías, la [página](../page/README.md) omite la sección completa.
 
-[education.css](education.css) contiene los estilos del módulo y sus ajustes para pantallas pequeñas.
+[education.css](education.css) separa el avance de la fecha prevista en móvil y extiende el enlace de la credencial a su fila. Al desplegar la lista, la primera credencial nueva entra en el área visible.

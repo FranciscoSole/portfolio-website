@@ -44,13 +44,19 @@ export function CertificatesGrid({
       <h3>{copy.certifications}</h3>
       {certifications.slice(0, VISIBLE_COUNT).map(certificate)}
       {certifications.length > VISIBLE_COUNT && (
-        <details>
+        <details
+          onToggle={({ currentTarget }) => {
+            if (currentTarget.open) {
+              currentTarget.querySelector('article')?.scrollIntoView({ block: 'nearest' });
+            }
+          }}
+        >
           <summary>
             <span>
               {copy.moreCertificates} ({certifications.length})
             </span>
             <span>{copy.collapse}</span>
-            <ChevronDown size={16} />
+            <ChevronDown size={16} aria-hidden />
           </summary>
           {certifications.slice(VISIBLE_COUNT).map(certificate)}
         </details>
