@@ -1,7 +1,7 @@
-import type { Study } from '../api/contract';
-import { period } from '../i18n/dates';
-import type { LanguageCode } from '../i18n/languages';
-import { translations } from '../i18n/messages';
+import type { Study } from '../../api/contract';
+import { period } from '../../i18n/dates';
+import type { LanguageCode } from '../../i18n/languages';
+import { translations } from '../../i18n/messages';
 
 function progressLabel(study: Study, language: LanguageCode) {
   if (study.endDate) return '';
@@ -15,6 +15,7 @@ function progressLabel(study: Study, language: LanguageCode) {
 }
 
 export function StudiesTimeline({ studies, language }: { studies: readonly Study[]; language: LanguageCode }) {
+  if (!studies.length) return null;
   return (
     <div className="studies">
       {studies.map((study) => {

@@ -4,7 +4,7 @@
 
 Los [hooks](hooks/README.md) coordinan el perfil y los metadatos del documento. La [capa de datos](api/README.md) valida las respuestas y mantiene la caché separada por idioma.
 
-`App.tsx` arma la navegación y las secciones según los datos disponibles. También presenta los estados de carga y error con la opción de reintentar.
+`App.tsx` conecta los datos con la navegación, el perfil, las [secciones de la página](components/page/README.md) y el contacto.
 
 | Archivo | Cuándo modificarlo |
 | --- | --- |

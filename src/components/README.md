@@ -9,5 +9,5 @@ Los componentes reciben datos validados y textos de interfaz. Las consultas se r
 | [diagram](diagram/README.md) | Ilustración del servidor e interacción de cada nivel con su etiqueta. |
 | [experience](experience/README.md) | Experiencia, puntos destacados y detalles por categoría. |
 | [technologies](technologies/README.md) | Catálogo y etiquetas compartidas con experiencia. |
-| `StudiesTimeline.tsx` | Muestra estudios, períodos y avance cuando corresponde. |
-| `CertificatesGrid.tsx` | Presenta certificados, enlaces a credenciales y un control para consultar la lista completa. |
+| [education](education/README.md) | Períodos de estudio, progreso y credenciales. |
+| [page](page/README.md) | Secciones visibles, numeración y estados de carga y error. |
