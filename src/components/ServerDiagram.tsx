@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-
+import { useCallback, useRef, useState } from 'react';
+import { useDismiss } from '../hooks/useDismiss';
 import type { Layer } from '../api/contract';
 import { DrawingTools, CircuitBoard, Front, Board } from './ServerArtwork';
 
@@ -51,7 +51,8 @@ function Server({ level, selected, hovered, onHover, onSelect }: ServerProps) {
 
 export function ServerDiagram({ layers, label }: { layers: readonly Layer[]; label: string }) {
   const [selected, setSelected] = useState<number | null>(null);
-  const diagram = useRef<HTMLElement>(null);
+  const close = useCallback(() => setSelected(null), []);
+  const diagram = useDismiss<HTMLElement>(selected !== null, close);
   const buttons = useRef<Array<HTMLButtonElement | null>>([]);
   const [hovered, setHovered] = useState<number | null>(null);
 
@@ -61,27 +62,8 @@ export function ServerDiagram({ layers, label }: { layers: readonly Layer[]; lab
     setSelected((current) => (current === index ? null : index));
   }
 
-  useEffect(() => {
-    if (selected === null) return;
-    const outside = (event: PointerEvent) => {
-      if (!diagram.current?.contains(event.target as Node)) setSelected(null);
-    };
-    document.addEventListener('pointerdown', outside);
-    return () => document.removeEventListener('pointerdown', outside);
-  }, [selected]);
-
   return (
-    <figure
-      className={layers.length ? 'diagram' : 'diagram static'}
-      ref={diagram}
-      aria-label={label}
-      onKeyDown={(event) => {
-        if (event.key === 'Escape') setSelected(null);
-      }}
-      onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget)) setSelected(null);
-      }}
-    >
+    <figure className={layers.length ? 'diagram' : 'diagram static'} {...diagram} aria-label={label}>
       <div className="diagram-face">
         <svg viewBox="0 0 640 520" aria-hidden="true">
           <DrawingTools />

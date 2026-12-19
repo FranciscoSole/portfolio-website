@@ -4,8 +4,7 @@ Los componentes reciben datos validados y textos de interfaz. Las consultas se r
 
 | Archivo | Responsabilidad |
 | --- | --- |
-| `Navigation.tsx` | Marca la sección visible y maneja el menú móvil, su foco y el cierre con Escape. |
-| `LanguageSelector.tsx` | Ofrece los idiomas activos cuando hay más de uno disponible. |
+| [navigation](navigation/README.md) | Barra de navegación, sección activa, menú móvil y selector de idioma. |
 | [profile](profile/README.md) | Presenta el perfil, la hora local, los enlaces, la descarga y el contacto. |
 | `ServerArtwork.tsx` | Define las piezas SVG reutilizables, los circuitos y las superficies del servidor. |
 | `ServerDiagram.tsx` | Sincroniza cada superficie con su botón, abre el detalle y permite cerrarlo con Escape. |

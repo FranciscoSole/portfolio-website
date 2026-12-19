@@ -1,6 +1,7 @@
 import { CertificatesGrid } from './components/CertificatesGrid';
 import { ExpandableJobTimeline } from './components/ExpandableJobTimeline';
-import { Navigation } from './components/Navigation';
+import { LanguageSelector } from './components/navigation/LanguageSelector';
+import { Navigation } from './components/navigation/Navigation';
 import { Contact } from './components/profile/Contact';
 import { Intro } from './components/profile/Intro';
 import { contactFor } from './components/profile/links';
@@ -53,9 +54,10 @@ export function App() {
         {copy.skip}
       </a>
       <Navigation
-        language={language}
-        languages={languages}
-        setLanguage={setLanguage}
+        copy={copy}
+        languageSelector={
+          <LanguageSelector language={language} languages={languages} setLanguage={setLanguage} />
+        }
         sections={links}
         name={profile?.name ?? 'Portfolio'}
         hasContact={Boolean(contact)}
