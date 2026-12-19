@@ -1,0 +1,33 @@
+import { ChevronDown, Globe2 } from 'lucide-react';
+import type { LanguageOption } from '../api/contract';
+import { isLanguageCode, translations, type LanguageCode } from '../i18n';
+
+interface LanguageSelectorProps {
+  languages: readonly LanguageOption[];
+  language: LanguageCode;
+  setLanguage: (language: LanguageCode) => void;
+}
+
+export function LanguageSelector({ languages, language, setLanguage }: LanguageSelectorProps) {
+  if (languages.length < 2) return null;
+  return (
+    <label className="language">
+      <Globe2 size={17} aria-hidden />
+      <span aria-hidden>{language === 'ESP' ? 'ES' : 'EN'}</span>
+      <ChevronDown size={14} aria-hidden />
+      <select
+        value={language}
+        aria-label={translations[language].language}
+        onChange={(e) => {
+          if (isLanguageCode(e.target.value)) setLanguage(e.target.value);
+        }}
+      >
+        {languages.map((item) => (
+          <option key={item.code} value={item.code}>
+            {item.language}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+}
