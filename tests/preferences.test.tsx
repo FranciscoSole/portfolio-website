@@ -1,8 +1,11 @@
 import { renderToStaticMarkup } from 'react-dom/server';
-import { expect, it, vi } from 'vitest';
+import { afterEach, expect, it, vi } from 'vitest';
 import { LanguageSelector } from '../src/components/navigation/LanguageSelector';
 import { ThemeSelector } from '../src/components/navigation/ThemeSelector';
+import { syncFavicon } from '../src/hooks/useTheme';
 import { translations } from '../src/i18n/messages';
+
+afterEach(() => vi.unstubAllGlobals());
 
 const languages = [
   { code: 'ESP', language: 'Español' },
@@ -29,9 +32,32 @@ it('announces the current language and keeps the menu closed initially', () => {
 it('defaults to the system setting and announces a saved theme in the current language', () => {
   expect(renderToStaticMarkup(<ThemeSelector copy={translations.ENG} />)).toContain('Theme · System');
   vi.stubGlobal('document', { documentElement: { style: { colorScheme: 'dark' } } });
-  try {
-    expect(renderToStaticMarkup(<ThemeSelector copy={translations.ESP} />)).toContain('Tema · Oscuro');
-  } finally {
-    vi.unstubAllGlobals();
-  }
+  expect(renderToStaticMarkup(<ThemeSelector copy={translations.ESP} />)).toContain('Tema · Oscuro');
+});
+
+it('selects the tab icon for a manual theme without consulting the system', () => {
+  const icon = { href: '' };
+  vi.stubGlobal('document', { querySelector: () => icon });
+  syncFavicon('dark');
+  expect(icon.href).toBe('/fs-dark.svg');
+  syncFavicon('light');
+  expect(icon.href).toBe('/fs-light.svg');
+});
+
+it('follows system changes only while the system preference is active', () => {
+  const icon = { href: '' };
+  const system = Object.assign(new EventTarget(), { matches: true });
+  vi.stubGlobal('document', { querySelector: () => icon });
+  vi.stubGlobal('window', { matchMedia: () => system });
+
+  const unsubscribe = syncFavicon('system');
+  expect(icon.href).toBe('/fs-dark.svg');
+  system.matches = false;
+  system.dispatchEvent(new Event('change'));
+  expect(icon.href).toBe('/fs-light.svg');
+
+  unsubscribe?.();
+  system.matches = true;
+  system.dispatchEvent(new Event('change'));
+  expect(icon.href).toBe('/fs-light.svg');
 });

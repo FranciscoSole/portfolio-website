@@ -6,7 +6,7 @@ Ejecutá `npm test` desde la raíz. Vitest ejecuta los casos sin depender de una
 - `language.test.ts` verifica la selección de idioma, la separación de caché, las fechas y el almacenamiento bloqueado.
 - `profile.test.tsx` comprueba las vías de contacto opcionales, su distribución entre presentación y pie y el reloj sin zona horaria válida.
 - `diagram.test.tsx` comprueba el dibujo estático, el nivel resaltado y la asociación entre botones y detalle.
-- `preferences.test.tsx` verifica las etiquetas accesibles y el tema inicial.
+- `preferences.test.tsx` verifica las etiquetas accesibles, el tema inicial y el ícono de la pestaña en los modos manuales y de sistema.
 - `education.test.tsx` cubre el avance de los estudios y el límite de credenciales visibles.
 - `page.test.tsx` compara las secciones visibles con la navegación y su numeración. Verifica el estado de carga accesible y el reintento ante errores.
 - `jobs.test.tsx` renderiza la experiencia con datos ficticios. Verifica qué aparece en el resumen, el orden de las categorías, la ausencia de duplicados y cuándo corresponde ofrecer el detalle.
