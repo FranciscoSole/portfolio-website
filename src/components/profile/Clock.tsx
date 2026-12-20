@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo } from 'react';
+import { useNow } from './useNow';
 
 export function Clock({ timeZone }: { timeZone: string }) {
   const clock = useMemo(() => {
@@ -14,11 +15,6 @@ export function Clock({ timeZone }: { timeZone: string }) {
       return null;
     }
   }, [timeZone]);
-  const [now, setNow] = useState(Date.now);
-  useEffect(() => {
-    if (!clock) return;
-    const timer = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(timer);
-  }, [clock]);
+  const now = useNow(clock ? 1000 : null);
   return clock ? <time className="clock">{clock.format(now).replace('GMT', 'UTC')}</time> : null;
 }
