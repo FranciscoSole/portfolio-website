@@ -30,6 +30,17 @@
   margin-left: 3px;
   background: repeating-linear-gradient(90deg, currentColor 0 4px, transparent 4px 8px);
 }
+.bio .eyebrow {
+  flex-wrap: wrap;
+  row-gap: 6px;
+}
+.experience-years {
+  border-left: 1px solid var(--edge);
+  padding-left: 12px;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
 .bio h1 {
   font-size: clamp(56px, 6.08vw, 84px);
   line-height: 1.13;

@@ -3,6 +3,7 @@ import type { Layer, Profile } from '../../models/profile';
 import type { Copy } from '../../i18n/messages';
 import { ServerDiagram } from '../diagram/ServerDiagram';
 import { Clock } from './Clock';
+import { ExperienceYears } from './ExperienceYears';
 import { SocialLinks } from './SocialLinks';
 import type { SocialLink } from './links';
 
@@ -11,14 +12,20 @@ interface IntroProps {
   copy: Copy;
   layers: readonly Layer[];
   links?: readonly SocialLink[];
+  experienceSince?: string;
 }
 
-export function Intro({ profile, copy, layers, links }: IntroProps) {
+export function Intro({ profile, copy, layers, links, experienceSince }: IntroProps) {
   return (
     <section className="intro" id="home" aria-labelledby="name">
       <div className="wrap hero">
         <div className="bio">
-          <p className="eyebrow">{profile.role}</p>
+          <p className="eyebrow">
+            {profile.role}
+            {experienceSince && (
+              <ExperienceYears since={experienceSince} timeZone={profile.timeZone} copy={copy} />
+            )}
+          </p>
           <h1 id="name">
             {profile.name}
             <span>.</span>
