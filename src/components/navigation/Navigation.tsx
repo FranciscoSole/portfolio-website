@@ -2,6 +2,7 @@ import { useCallback, useRef, useState, type ReactNode } from 'react';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import type { Copy } from '../../i18n/messages';
 import { useDismiss } from '../../hooks/useDismiss';
+import { BrandMark } from './BrandMark';
 import { ThemeSelector } from './ThemeSelector';
 import { useActiveSection, type SectionLink } from './useActiveSection';
 
@@ -29,7 +30,7 @@ export function Navigation({ sections, hasContact, loading, name, copy, language
           aria-label={`${name} · ${copy.home}`}
           onClick={close}
         >
-          <img width="58" height="32" src="/fs.svg" alt="" />
+          <BrandMark />
         </a>
         {loading && <span className="mobile-menu" aria-hidden />}
         {sections.length > 0 && (
