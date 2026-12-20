@@ -4,7 +4,7 @@ Ejecutá `npm test` desde la raíz. Vitest ejecuta los casos sin depender de una
 
 - `contract.test.ts` prueba la validación de idiomas, perfil, fechas, enlaces, tecnologías y destacados. Simula las respuestas HTTP para comprobar el idioma solicitado, la cancelación y los errores.
 - `language.test.ts` verifica la selección de idioma, la separación de caché, las fechas y el almacenamiento bloqueado.
-- `profile.test.tsx` comprueba las vías de contacto opcionales, su distribución entre presentación y pie y el reloj sin zona horaria válida.
+- `profile.test.tsx` comprueba las vías de contacto opcionales, su distribución entre presentación y pie, el reloj y los cambios de antigüedad al llegar la fecha de aniversario en la zona horaria del perfil.
 - `diagram.test.tsx` comprueba el dibujo estático, el nivel resaltado y la asociación entre botones y detalle.
 - `preferences.test.tsx` verifica las etiquetas accesibles, el tema inicial y el ícono de la pestaña en los modos manuales y de sistema.
 - `education.test.tsx` cubre el avance de los estudios y el límite de credenciales visibles.
