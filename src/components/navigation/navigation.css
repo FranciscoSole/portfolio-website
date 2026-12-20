@@ -175,7 +175,11 @@
     font-size: 16px;
   }
   .masthead nav a[aria-current]::after {
-    display: none;
+    inset: 0 auto 0 -11px;
+    margin-block: auto;
+    width: 3px;
+    height: 16px;
+    border-radius: 2px;
   }
 }
 
