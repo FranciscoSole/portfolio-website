@@ -1,5 +1,6 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { expect, it } from 'vitest';
+import type { LanguageCode } from '../src/i18n/languages';
 import { StudiesTimeline } from '../src/components/education/StudiesTimeline';
 import { CertificatesGrid } from '../src/components/education/CertificatesGrid';
 
@@ -25,15 +26,35 @@ it('hides progress after graduation', () => {
   expect(html).not.toContain('class="progress"');
 });
 
-it('offers the remaining certificates only when the list exceeds its preview', () => {
-  const certificates = Array.from({ length: 4 }, (_, id) => ({
-    id, certification: 'Course ' + id, issuer: 'Organization A', issueDate: '2025-01-01',
+function renderCertificates(count: number, language: LanguageCode) {
+  const certificates = Array.from({ length: count }, (_, id) => ({
+    id,
+    certification: 'Course ' + (id + 1),
+    issuer: 'Organization A',
+    issueDate: '2025-01-01',
   }));
-  const render = (count: number) =>
-    renderToStaticMarkup(<CertificatesGrid certifications={certificates.slice(0, count)} language="ENG" />);
-  expect(render(3)).not.toContain('<button');
-  const [preview, more] = render(4).split('<button');
-  expect(preview).toContain('Course 2');
-  expect(preview).not.toContain('Course 3');
-  expect(more).toContain('Show 1 more');
+  return renderToStaticMarkup(<CertificatesGrid certifications={certificates} language={language} />);
+}
+
+it('omits the section when empty and the toggle when every certificate fits', () => {
+  expect(renderCertificates(0, 'ESP')).toBe('');
+  const preview = renderCertificates(3, 'ENG');
+  expect(preview).toContain('Course 3');
+  expect(preview).not.toContain('<button');
+});
+
+it('places the collapsed control after the preview and associates it with the list', () => {
+  const html = renderCertificates(4, 'ENG');
+  const [preview, control] = html.split('<button');
+  expect(preview).toContain('Course 3');
+  expect(html).not.toContain('Course 4');
+  expect(control).toContain('aria-expanded="false"');
+  expect(control).toContain('Show 1 more');
+  const listId = control.match(/aria-controls="([^"]+)"/)?.[1];
+  expect(preview).toContain(`id="${listId}"`);
+});
+
+it('counts only the hidden certificates in the selected language', () => {
+  expect(renderCertificates(7, 'ESP')).toContain('Ver 4 más');
+  expect(renderCertificates(9, 'ENG')).toContain('Show 6 more');
 });
