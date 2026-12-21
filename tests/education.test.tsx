@@ -31,9 +31,9 @@ it('offers the remaining certificates only when the list exceeds its preview', (
   }));
   const render = (count: number) =>
     renderToStaticMarkup(<CertificatesGrid certifications={certificates.slice(0, count)} language="ENG" />);
-  expect(render(3)).not.toContain('<details');
-  const [preview, more] = render(4).split('<details');
+  expect(render(3)).not.toContain('<button');
+  const [preview, more] = render(4).split('<button');
+  expect(preview).toContain('Course 2');
   expect(preview).not.toContain('Course 3');
-  expect(more).toContain('See all certifications (4)');
-  expect(more).toContain('Course 3');
+  expect(more).toContain('Show 1 more');
 });

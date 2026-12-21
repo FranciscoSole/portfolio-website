@@ -2,20 +2,13 @@
 .certificates {
   overflow-wrap: anywhere;
 }
-.certificates summary::-webkit-details-marker {
-  display: none;
-}
-.certificates summary svg {
+.certificates-toggle svg {
   transition: transform 0.2s;
 }
-.certificates details[open] > summary svg {
+.certificates-toggle[aria-expanded='true'] svg {
   transform: rotate(180deg);
 }
-.certificates details:not([open]) > summary span:nth-child(2),
-.certificates details[open] > summary span:first-child:not(.sr-only) {
-  display: none;
-}
-.certificates summary,
+.certificates-toggle,
 .certificate a {
   display: inline-flex;
   align-items: center;
@@ -24,7 +17,7 @@
   font: 700 14px var(--sans);
   color: var(--link);
 }
-.certificates summary:hover,
+.certificates-toggle:hover,
 .certificate a:hover {
   color: var(--ink);
 }
@@ -61,6 +54,12 @@
 .certificate {
   grid-template-columns: 28% 1fr auto;
   padding: 18px 0;
+  scroll-margin-block: 16px;
+}
+.certificate:focus-visible {
+  outline: 3px solid var(--link);
+  outline-offset: 4px;
+  border-radius: 3px;
 }
 .certificate h4 {
   text-wrap: pretty;
@@ -80,13 +79,10 @@
 .certificate a {
   align-self: center;
 }
-.certificates details article {
-  scroll-margin-bottom: 16px;
-}
-.certificates summary {
+.certificates-toggle {
   width: 100%;
-  list-style: none;
   margin-top: 14px;
+  overflow-anchor: none;
 }
 
 @media (max-width: 850px) {

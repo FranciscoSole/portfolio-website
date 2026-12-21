@@ -55,8 +55,7 @@ body {
   min-width: 320px;
 }
 button,
-a,
-summary {
+a {
   font: inherit;
   color: inherit;
   cursor: pointer;
@@ -75,8 +74,7 @@ img {
   display: block;
 }
 a,
-button,
-summary {
+button {
   transition:
     color 0.16s,
     background-color 0.16s,
@@ -84,13 +82,11 @@ summary {
     transform 0.16s;
 }
 a:hover,
-summary:hover,
 button:hover {
   color: var(--blue);
 }
 a:focus-visible,
-button:focus-visible,
-summary:focus-visible {
+button:focus-visible {
   outline: 3px solid #769aff;
   outline-offset: 5px;
   border-radius: 3px;
